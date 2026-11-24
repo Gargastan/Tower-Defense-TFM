@@ -9,6 +9,11 @@ public class GameManager : Singleton<GameManager>
     public int playerMoney { get; private set; } = 0;
     public int playerLevel { get; private set; } = 0;
 
+    private void Start()
+    {
+        StartCoroutine(EnemyWaves());
+    }
+
     /// <summary>
     /// Used to modify the player's stats without directly accessing the variables. This method takes a string to determine which stat to modify and an integer amount to add or subtract from that stat.
     /// </summary>
@@ -39,7 +44,7 @@ public class GameManager : Singleton<GameManager>
         {
             if (!IsGamePaused)
             {
-                EnemyManager.Instance.GenerateWave(playerLevel);
+                EnemyManager.Instance.GenerateWave();
             }
 
             yield return new WaitForSeconds(20f); 

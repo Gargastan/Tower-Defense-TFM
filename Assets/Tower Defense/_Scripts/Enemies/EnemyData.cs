@@ -25,8 +25,8 @@ public class EnemyData : ScriptableObject
 
     [SerializeField] private float speed;
     public float EnemySpeed => speed;
-    [SerializeField] private float damage;
-    public float EnemyDamage => damage;
+    [SerializeField] private int damage;
+    public int EnemyDamage => damage;
 
     [Space(10)]
     [Header("Enemy Rewards")]
