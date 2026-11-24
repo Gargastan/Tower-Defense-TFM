@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class GameManager : Singleton<GameManager>
@@ -29,6 +30,19 @@ public class GameManager : Singleton<GameManager>
             default:
                 Debug.LogWarning($"Unknown value type: {valueType}");
                 break;
+        }
+    }
+
+    private IEnumerator EnemyWaves()
+    {
+        while (true)
+        {
+            if (!IsGamePaused)
+            {
+                EnemyManager.Instance.GenerateWave(playerLevel);
+            }
+
+            yield return new WaitForSeconds(20f); 
         }
     }
 
