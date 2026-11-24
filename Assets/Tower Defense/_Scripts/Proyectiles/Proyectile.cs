@@ -1,16 +1,19 @@
 using UnityEngine;
 
-public class Proyectile : MonoBehaviour
+[RequireComponent(typeof(SpriteRenderer), typeof(Rigidbody2D), typeof(BoxCollider2D))]
+[RequireComponent(typeof(TrailRenderer), typeof(ParticleSystem))]
+public abstract class Proyectile : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private ProyectileData _proyectileData;
+    public ProyectileData ProyectileData => _proyectileData;
+
+
+    //private Coroutine _flyingBehaviourCoroutine;
+
+    private void Update()
     {
-        
+        transform.Translate(Vector3.forward * Time.deltaTime * 10f);
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    protected abstract void OnHit();
 }

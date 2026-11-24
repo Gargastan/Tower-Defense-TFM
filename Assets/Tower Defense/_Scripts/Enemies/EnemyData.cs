@@ -3,9 +3,20 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "EnemyData", menuName = "TowerDefense/EnemyData", order = 1)]
 public class EnemyData : ScriptableObject
 {
-    [Header("Enemy Stats")]
+    [Header("Enemy Resources")]
     [SerializeField] private string enemyName;
     public string EnemyName => enemyName;
+
+    [SerializeField] private Sprite enemySprite;
+    public Sprite EnemySprite => enemySprite;
+
+    [Space(2)]
+    [SerializeField] private AudioClip enemyDeathSFX;
+    public AudioClip EnemyDeathSFX => enemyDeathSFX;
+
+    [SerializeField] private AudioClip enemyHitSFX;
+    public AudioClip EnemyHitSFX => enemyHitSFX;
+
 
     [Space(10)]
     [Header("Enemy Attributes")]

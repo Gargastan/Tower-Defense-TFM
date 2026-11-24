@@ -6,6 +6,8 @@ public abstract class Enemy : MonoBehaviour
     [SerializeField] private EnemyData _enemyData;
     public EnemyData EnemyData => _enemyData;
 
+    private EnemyType _enemyType;
+
     public float CurrentHealth { get; private set; }
     public bool IsDead { get; private set; }
     public bool ReachedBase { get; private set; }
@@ -75,4 +77,10 @@ public abstract class Enemy : MonoBehaviour
 
 }
 
-
+public enum EnemyType
+{
+    Basic,
+    Strong,
+    Enhanced,
+    Boss
+}
