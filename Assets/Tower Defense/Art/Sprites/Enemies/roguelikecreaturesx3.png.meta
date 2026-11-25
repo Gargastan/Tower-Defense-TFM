@@ -1,0 +1,793 @@
+fileFormatVersion: 2
+guid: b25f7c8c630bcb145ac491b46fcadf39
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3991262470359604768
+    second: roguelikecreaturesx3_0
+  - first:
+      213: -6675109097017548534
+    second: roguelikecreaturesx3_1
+  - first:
+      213: -2242123405093511363
+    second: roguelikecreaturesx3_2
+  - first:
+      213: 6650817761203556628
+    second: roguelikecreaturesx3_3
+  - first:
+      213: 2813590946967422527
+    second: roguelikecreaturesx3_4
+  - first:
+      213: -2992044027586280680
+    second: roguelikecreaturesx3_5
+  - first:
+      213: 655631335339861041
+    second: roguelikecreaturesx3_6
+  - first:
+      213: -5119205940046834970
+    second: roguelikecreaturesx3_7
+  - first:
+      213: 1257881562198040436
+    second: roguelikecreaturesx3_8
+  - first:
+      213: -1474179957827590471
+    second: roguelikecreaturesx3_9
+  - first:
+      213: 3586359226083690932
+    second: roguelikecreaturesx3_10
+  - first:
+      213: -855712020407572679
+    second: roguelikecreaturesx3_11
+  - first:
+      213: -8749689145078511117
+    second: roguelikecreaturesx3_12
+  - first:
+      213: 3780076058032105571
+    second: roguelikecreaturesx3_13
+  - first:
+      213: -5349249645728958208
+    second: roguelikecreaturesx3_14
+  - first:
+      213: 3844399576398269873
+    second: roguelikecreaturesx3_15
+  - first:
+      213: 9016289138102179131
+    second: roguelikecreaturesx3_16
+  - first:
+      213: 5528063792936798290
+    second: roguelikecreaturesx3_17
+  - first:
+      213: 621846106426718452
+    second: roguelikecreaturesx3_18
+  - first:
+      213: 1421898707875745790
+    second: roguelikecreaturesx3_19
+  - first:
+      213: 4416853362998132609
+    second: roguelikecreaturesx3_20
+  - first:
+      213: -7934020414638275093
+    second: roguelikecreaturesx3_21
+  - first:
+      213: 7579890674074173062
+    second: roguelikecreaturesx3_22
+  - first:
+      213: -8940034187750251698
+    second: roguelikecreaturesx3_23
+  - first:
+      213: 6706556629902912364
+    second: roguelikecreaturesx3_24
+  - first:
+      213: 8036280549885676935
+    second: roguelikecreaturesx3_25
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: roguelikecreaturesx3_0
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 338
+        width: 41
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e12ed80eef2c98c0800000000000000
+      internalID: -3991262470359604768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roguelikecreaturesx3_1
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 335
+        width: 50
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a016a4b74af3d53a0800000000000000
+      internalID: -6675109097017548534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roguelikecreaturesx3_2
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 383
+        width: 38
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3fdfc074a062e0e0800000000000000
+      internalID: -2242123405093511363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roguelikecreaturesx3_3
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 383
+        width: 44
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 411956a24837c4c50800000000000000
+      internalID: 6650817761203556628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roguelikecreaturesx3_4
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 383
+        width: 38
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f368f392f02eb0720800000000000000
+      internalID: 2813590946967422527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roguelikecreaturesx3_5
+      rect:
+        serializedVersion: 2
+        x: 245
+        y: 383
+        width: 38
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81304673fcf1a76d0800000000000000
+      internalID: -2992044027586280680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roguelikecreaturesx3_6
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 383
+        width: 38
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1342c8ec935491900800000000000000
+      internalID: 655631335339861041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roguelikecreaturesx3_7
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 335
+        width: 47
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e2507bf15de4f8b0800000000000000
+      internalID: -5119205940046834970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roguelikecreaturesx3_8
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 335
+        width: 47
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47fd354cd94e47110800000000000000
+      internalID: 1257881562198040436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roguelikecreaturesx3_9
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 287
+        width: 50
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b6afae8329aa8be0800000000000000
+      internalID: -1474179957827590471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roguelikecreaturesx3_10
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 335
+        width: 50
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b9c9abf6be45c130800000000000000
+      internalID: 3586359226083690932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roguelikecreaturesx3_11
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 287
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93723918376ef14f0800000000000000
+      internalID: -855712020407572679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roguelikecreaturesx3_12
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 287
+        width: 44
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f90184941cd29680800000000000000
+      internalID: -8749689145078511117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roguelikecreaturesx3_13
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 287
+        width: 41
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36866f6a527857430800000000000000
+      internalID: 3780076058032105571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roguelikecreaturesx3_14
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 287
+        width: 44
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 009f07be9c5a3c5b0800000000000000
+      internalID: -5349249645728958208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roguelikecreaturesx3_15
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 287
+        width: 50
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bd81e5db0d0a5530800000000000000
+      internalID: 3844399576398269873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roguelikecreaturesx3_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 47
+        width: 384
+        height: 194
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b351bc4633b402d70800000000000000
+      internalID: 9016289138102179131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roguelikecreaturesx3_17
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 239
+        width: 38
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25842b11bb0a7bc40800000000000000
+      internalID: 5528063792936798290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roguelikecreaturesx3_18
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 239
+        width: 38
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f836863dbd31a800800000000000000
+      internalID: 621846106426718452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roguelikecreaturesx3_19
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 239
+        width: 38
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eff458d57599bb310800000000000000
+      internalID: 1421898707875745790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roguelikecreaturesx3_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 5
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18f3e7e6bb0db4d30800000000000000
+      internalID: 4416853362998132609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roguelikecreaturesx3_21
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 5
+        width: 47
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be5c9c81872b4e190800000000000000
+      internalID: -7934020414638275093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roguelikecreaturesx3_22
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 5
+        width: 47
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68ebc78786e213960800000000000000
+      internalID: 7579890674074173062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roguelikecreaturesx3_23
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 5
+        width: 47
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e436c47c54e9ee380800000000000000
+      internalID: -8940034187750251698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roguelikecreaturesx3_24
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 0
+        width: 98
+        height: 145
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6b6767d8b9721d50800000000000000
+      internalID: 6706556629902912364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: roguelikecreaturesx3_25
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 0
+        width: 50
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78d0153059a968f60800000000000000
+      internalID: 8036280549885676935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      roguelikecreaturesx3_0: -3991262470359604768
+      roguelikecreaturesx3_1: -6675109097017548534
+      roguelikecreaturesx3_10: 3586359226083690932
+      roguelikecreaturesx3_11: -855712020407572679
+      roguelikecreaturesx3_12: -8749689145078511117
+      roguelikecreaturesx3_13: 3780076058032105571
+      roguelikecreaturesx3_14: -5349249645728958208
+      roguelikecreaturesx3_15: 3844399576398269873
+      roguelikecreaturesx3_16: 9016289138102179131
+      roguelikecreaturesx3_17: 5528063792936798290
+      roguelikecreaturesx3_18: 621846106426718452
+      roguelikecreaturesx3_19: 1421898707875745790
+      roguelikecreaturesx3_2: -2242123405093511363
+      roguelikecreaturesx3_20: 4416853362998132609
+      roguelikecreaturesx3_21: -7934020414638275093
+      roguelikecreaturesx3_22: 7579890674074173062
+      roguelikecreaturesx3_23: -8940034187750251698
+      roguelikecreaturesx3_24: 6706556629902912364
+      roguelikecreaturesx3_25: 8036280549885676935
+      roguelikecreaturesx3_3: 6650817761203556628
+      roguelikecreaturesx3_4: 2813590946967422527
+      roguelikecreaturesx3_5: -2992044027586280680
+      roguelikecreaturesx3_6: 655631335339861041
+      roguelikecreaturesx3_7: -5119205940046834970
+      roguelikecreaturesx3_8: 1257881562198040436
+      roguelikecreaturesx3_9: -1474179957827590471
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,48 +1,56 @@
 using System.Collections;
 using UnityEngine;
 
+[RequireComponent(typeof(SpriteRenderer), typeof(Rigidbody2D), typeof(BoxCollider2D))]
+[RequireComponent(typeof(ParticleSystem))]
 public abstract class Enemy : MonoBehaviour
 {
     [SerializeField] private EnemyData _enemyData;
-    public EnemyData EnemyData => _enemyData;
+    public EnemyData MyEnemyData => _enemyData;
 
     private EnemyType _enemyType;
 
     public float CurrentHealth { get; private set; }
-    public bool IsDead { get; private set; }
-    public bool ReachedBase { get; private set; }
 
-    private Coroutine _pathWalkingCoroutine;
+    private Path currentPath;
+
 
     public void Initialize(Path path)
     {
         CurrentHealth = _enemyData.EnemyHealth;
-        IsDead = false;
-        ReachedBase = false;
         transform.position = path.waypoints[0].position;
+        currentPath = path;
+
+        AudioManager.Instance.PlayEffect(MyEnemyData.EnemySpawnSFX, 1, 0.9f, 1.1f, false);
 
         OnSpawn();
 
-        _pathWalkingCoroutine = StartCoroutine(PathWalking());
+        StartCoroutine(PathWalking());
     }
 
     public void TakeDamage(float damage)
     {
+        //AudioManager.Instance.PlayEffect(MyEnemyData.EnemyHitSFX, 1, 0.9f, 1.1f, false);
+
         CurrentHealth -= damage;
+
         OnDamage(damage);
-        if (IsDead)
+        if (CurrentHealth<=0)
         {
             Die();
         }
     }
     private void Die()
     {
-          OnDeath();
+        AudioManager.Instance.PlayEffect(MyEnemyData.EnemyDeathSFX, 1, 0.9f, 1.1f, false);
+
+        OnDeath();
+        Destroy(gameObject);
     }
 
     private IEnumerator PathWalking()
     {
-        var waypoints = LevelPathing.Instance.GetPath(0).waypoints;
+        var waypoints = currentPath.waypoints;
         
         for (int i = 1; i < waypoints.Length; i++)
         {
@@ -55,13 +63,15 @@ public abstract class Enemy : MonoBehaviour
             }
         }
 
-        ReachBase();
     }
 
-    private void ReachBase()
+    private void OnTriggerEnter2D(Collider2D other)
     {
-        ReachedBase = true;
-        Die();
+        if (other.gameObject.CompareTag("PlayerBase"))
+        {
+            GameManager.Instance.ChangeValue("Health", -_enemyData.EnemyDamage);
+            Die();
+        }
     }
 
     //Enemy-Specific hooks.
@@ -70,7 +80,6 @@ public abstract class Enemy : MonoBehaviour
 
     protected virtual void OnDeath()
     {
-        //if( ReachedBase) _enemyData.EnemyCoinDrop = 0;
     }
 
     protected abstract void OnDamage(float damage);

@@ -11,11 +11,14 @@ public class EnemyData : ScriptableObject
     public Sprite EnemySprite => enemySprite;
 
     [Space(2)]
+    [SerializeField] private AudioClip enemySpawnSFX;
+    public AudioClip EnemySpawnSFX => enemySpawnSFX;
+
     [SerializeField] private AudioClip enemyDeathSFX;
     public AudioClip EnemyDeathSFX => enemyDeathSFX;
 
-    [SerializeField] private AudioClip enemyHitSFX;
-    public AudioClip EnemyHitSFX => enemyHitSFX;
+    //[SerializeField] private AudioClip enemyHitSFX;
+    //public AudioClip EnemyHitSFX => enemyHitSFX;
 
 
     [Space(10)]

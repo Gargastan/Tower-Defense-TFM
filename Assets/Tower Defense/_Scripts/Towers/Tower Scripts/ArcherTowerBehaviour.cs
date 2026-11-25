@@ -1,0 +1,10 @@
+using UnityEngine;
+
+public class ArcherTowerBehaviour : Tower
+{
+    protected override void AttackPattern(Enemy target)
+    {
+        Projectile arrow = Instantiate(MyTowerData.TowerProjectile, transform.position, Quaternion.identity);
+        arrow.transform.up = target.transform.position - transform.position;
+    }
+}

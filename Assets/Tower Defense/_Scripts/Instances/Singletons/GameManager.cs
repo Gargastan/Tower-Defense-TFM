@@ -7,7 +7,7 @@ public class GameManager : Singleton<GameManager>
     public bool IsGamePaused { get; private set; }
     public int playerHealth { get; private set; } = 10;
     public int playerMoney { get; private set; } = 0;
-    public int playerLevel { get; private set; } = 0;
+    public int playerLevel { get; private set; } = 1;
 
     private void Start()
     {
@@ -44,10 +44,10 @@ public class GameManager : Singleton<GameManager>
         {
             if (!IsGamePaused)
             {
-                EnemyManager.Instance.GenerateWave();
+                StartCoroutine(EnemyManager.Instance.GenerateWave());
             }
 
-            yield return new WaitForSeconds(20f); 
+            yield return new WaitForSeconds(playerLevel*20 +8); 
         }
     }
 

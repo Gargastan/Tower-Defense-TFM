@@ -3,11 +3,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-[RequireComponent(typeof(CircleCollider2D))]
+[RequireComponent(typeof(SpriteRenderer),typeof(CircleCollider2D),typeof(ParticleSystem))]
 public abstract class Tower : MonoBehaviour
 {  
     [SerializeField] private TowerData _towerData;
-    public TowerData TowerData => _towerData;
+    public TowerData MyTowerData => _towerData;
 
     [SerializeField] private TargetingPriority _targetingPriority;
     
@@ -15,8 +15,15 @@ public abstract class Tower : MonoBehaviour
 
     private Enemy _towerTarget;
 
+    private CircleCollider2D _circleCollider;
+
     private bool _canAttack = true;
 
+    private void OnEnable()
+    {
+        _circleCollider = GetComponent<CircleCollider2D>();
+        _circleCollider.radius = MyTowerData.TowerRange;
+    }
 
     private void Attack()
     {

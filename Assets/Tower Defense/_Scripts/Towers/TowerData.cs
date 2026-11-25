@@ -28,8 +28,8 @@ public class TowerData : ScriptableObject
     [SerializeField] private float fireRate;
     public float TowerFireRate => fireRate;
 
-    [SerializeField] private Proyectile projectile;
-    public Proyectile TowerProjectile => projectile;
+    [SerializeField] private Projectile projectile;
+    public Projectile TowerProjectile => projectile;
 
     [Space(10)]
     [Header("Tower Costs")]

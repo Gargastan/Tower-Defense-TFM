@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: BasicEnemy
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   enemyName: Monster
-  enemySprite: {fileID: 0}
-  enemyDeathSFX: {fileID: 0}
-  enemyHitSFX: {fileID: 0}
+  enemySprite: {fileID: -3991262470359604768, guid: b25f7c8c630bcb145ac491b46fcadf39, type: 3}
+  enemySpawnSFX: {fileID: 8300000, guid: ac5cb5bd93e2f77418446c261278ed92, type: 3}
+  enemyDeathSFX: {fileID: 8300000, guid: c5b7f3a8d4bfed74888d5a83a609cee3, type: 3}
   maxHealth: 5
   speed: 4
   damage: 1

@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c8c748d44353f8c4bb4c2a37557f8cfd, type: 3}
   m_Name: BasicBullet
   m_EditorClassIdentifier: Assembly-CSharp::ProyectileData
-  proyectileName: Bullet
-  proyectileSprite: {fileID: 0}
-  proyectileHitSFX: {fileID: 0}
-  proyectileFlySFX: {fileID: 0}
-  damage: 0
-  speed: 0
-  range: 0
+  projectileName: Arrow
+  projectileSprite: {fileID: -4346244404228752641, guid: f7734f14a1b9fe64d83fea35e5855921, type: 3}
+  projectileHitSFX: {fileID: 8300000, guid: 6e01592654c58864582efd608a48a16f, type: 3}
+  projectileFlySFX: {fileID: 0}
+  damage: 1.5
+  speed: 10
+  size: 1
   pierceCount: 0
