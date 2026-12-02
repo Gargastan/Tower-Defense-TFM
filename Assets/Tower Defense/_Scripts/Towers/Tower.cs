@@ -6,23 +6,27 @@ using UnityEngine;
 [RequireComponent(typeof(SpriteRenderer),typeof(CircleCollider2D),typeof(ParticleSystem))]
 public abstract class Tower : MonoBehaviour
 {  
-    [SerializeField] private TowerData _towerData;
-    public TowerData MyTowerData => _towerData;
+    [SerializeField] private List<TowerData> _towerData;
+    public List<TowerData> MyTowerData => _towerData;
 
-    [SerializeField] private TargetingPriority _targetingPriority;
+    protected TowerData _currentData;
+
+    [SerializeField] protected TargetingPriority _targetingPriority;
+
+    protected TowerRank _myTowerRank;
     
-    private List<Enemy> _enemiesInRange = new List<Enemy>();
+    protected List<Enemy> _enemiesInRange = new List<Enemy>();
 
-    private Enemy _towerTarget;
+    protected Enemy _towerTarget;
 
-    private CircleCollider2D _circleCollider;
+    protected CircleCollider2D _circleCollider;
 
     private bool _canAttack = true;
 
     private void OnEnable()
     {
         _circleCollider = GetComponent<CircleCollider2D>();
-        _circleCollider.radius = MyTowerData.TowerRange;
+        ChangeTowerRank(TowerRank.Base);
     }
 
     private void Attack()
@@ -30,7 +34,7 @@ public abstract class Tower : MonoBehaviour
         _canAttack = false;
         PickTarget();
         AttackPattern(_towerTarget);
-        AudioManager.Instance.PlayEffect(_towerData.TowerAttackSFX, 1, 0.9f, 1.1f);
+        AudioManager.Instance.PlayEffect(_currentData.TowerAttackSFX, 1, 0.9f, 1.1f);
         StartCoroutine(TowerAttackCooldown());
     }
 
@@ -75,15 +79,22 @@ public abstract class Tower : MonoBehaviour
 
     private IEnumerator TowerAttackCooldown()
     {
-        yield return new WaitForSeconds(_towerData.TowerFireRate);
+        yield return new WaitForSeconds(_currentData.TowerFireRate);
         _canAttack = true;
     }
 
+    public void ChangeTowerRank(TowerRank rank)
+    {
+        _myTowerRank = rank;
+        _currentData = MyTowerData[(int)_myTowerRank];
+        _circleCollider.radius = _currentData.TowerRange;
+
+    }
 
     /// <summary>
     /// If the tower has a deploy ability, this function will handle it.
     /// </summary>
-    public virtual void OnDeploy() { }
+    protected virtual void OnDeploy() { }
 
     /// <summary>
     /// Specific attack pattern for the tower.
@@ -94,7 +105,7 @@ public abstract class Tower : MonoBehaviour
     /// If the tower has a passive ability, this function will handle it.
     /// </summary>
     /// <returns></returns>
-    public virtual IEnumerator Passive() { yield break; }
+    protected virtual IEnumerator Passive() { yield break; }
 }
 
 public enum TargetingPriority
@@ -104,4 +115,13 @@ public enum TargetingPriority
     Strongest,
     Weakest,
     Passive
+}
+
+public enum TowerRank
+{
+    Base = 0,
+    First = 1,
+    Second = 2,
+    Third = 3,
+    Fourth = 4
 }

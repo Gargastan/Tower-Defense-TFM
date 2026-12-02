@@ -4946,5 +4946,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4662754685c2be74c83f332730d2c645, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcherTowerBehaviour
-  _towerData: {fileID: 11400000, guid: d7296c2b25997064993233a98b8c91b4, type: 2}
+  _towerData:
+  - {fileID: 11400000, guid: d7296c2b25997064993233a98b8c91b4, type: 2}
   _targetingPriority: 0

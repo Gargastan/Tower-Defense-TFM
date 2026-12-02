@@ -70,7 +70,7 @@ public abstract class Enemy : MonoBehaviour
         if (other.gameObject.CompareTag("PlayerBase"))
         {
             GameManager.Instance.ChangeValue("Health", -_enemyData.EnemyDamage);
-            Die();
+            Destroy(gameObject);
         }
     }
 
@@ -80,6 +80,7 @@ public abstract class Enemy : MonoBehaviour
 
     protected virtual void OnDeath()
     {
+        GameManager.Instance.ChangeValue("Money", _enemyData.EnemyCoinDrop);
     }
 
     protected abstract void OnDamage(float damage);

@@ -19,4 +19,4 @@ MonoBehaviour:
   maxHealth: 5
   speed: 4
   damage: 1
-  coinDrop: 2
+  coinDrop: 5

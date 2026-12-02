@@ -1,17 +1,21 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 
 public class GameManager : Singleton<GameManager>
 {
     [SerializeField] private AudioClip pauseSFX, unpauseSFX;
+    [SerializeField] private TMP_Text healthText, moneyText;
     public bool IsGamePaused { get; private set; }
     public int playerHealth { get; private set; } = 10;
-    public int playerMoney { get; private set; } = 0;
+    public int playerMoney { get; private set; } = 100;
     public int playerLevel { get; private set; } = 1;
 
     private void Start()
     {
         StartCoroutine(EnemyWaves());
+        healthText.text = playerHealth.ToString();
+        moneyText.text = playerMoney.ToString();
     }
 
     /// <summary>
@@ -35,6 +39,14 @@ public class GameManager : Singleton<GameManager>
             default:
                 Debug.LogWarning($"Unknown value type: {valueType}");
                 break;
+        }
+        healthText.text = playerHealth.ToString();
+        moneyText.text = playerMoney.ToString();
+
+        if (playerHealth <= 0)
+        {
+            Debug.Log("Game Over!");
+            // Implement game over logic here
         }
     }
 
