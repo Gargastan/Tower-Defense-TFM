@@ -384,7 +384,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 680955630}
         m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
         m_MethodName: ResumeGame
         m_Mode: 1
@@ -4567,6 +4567,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 97030618808763440, guid: 5956163157e73c64bb8169a63199ece0, type: 3}
   m_PrefabInstance: {fileID: 680955628}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &680955630 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3591323103161522784, guid: 5956163157e73c64bb8169a63199ece0, type: 3}
+  m_PrefabInstance: {fileID: 680955628}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4049a3d18ead8c44c9cbd28154e4ad14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
 --- !u!1 &772121042
 GameObject:
   m_ObjectHideFlags: 0
@@ -7717,7 +7728,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 680955630}
         m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
         m_MethodName: PauseGame
         m_Mode: 1

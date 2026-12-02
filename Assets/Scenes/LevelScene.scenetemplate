@@ -30,7 +30,7 @@ MonoBehaviour:
   - dependency: {fileID: 1754407104064204576, guid: 5956163157e73c64bb8169a63199ece0, type: 3}
     instantiationMode: 1
   - dependency: {fileID: 2800000, guid: c1a7e0d969ebf7545a8018021e9208a9, type: 3}
-    instantiationMode: 0
+    instantiationMode: 1
   - dependency: {fileID: 11400000, guid: 821c09128b5777e4891d5a6966a24cd1, type: 2}
     instantiationMode: 1
   - dependency: {fileID: 8300000, guid: c5b7f3a8d4bfed74888d5a83a609cee3, type: 3}
@@ -50,7 +50,7 @@ MonoBehaviour:
   - dependency: {fileID: -944628639613478452, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
     instantiationMode: 1
   - dependency: {fileID: 2800000, guid: 6196a9cf68fa0134caae2c4aaa1cccb2, type: 3}
-    instantiationMode: 0
+    instantiationMode: 1
   - dependency: {fileID: 2800000, guid: b25f7c8c630bcb145ac491b46fcadf39, type: 3}
     instantiationMode: 1
   - dependency: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -60,7 +60,7 @@ MonoBehaviour:
   - dependency: {fileID: 2800000, guid: d2548eacd0e3aea4e9daa5c681b1c7bc, type: 3}
     instantiationMode: 1
   - dependency: {fileID: 2800000, guid: d1a14a360613e294e9d4013919dbf5a4, type: 3}
-    instantiationMode: 0
+    instantiationMode: 1
   templatePipeline: {fileID: 0}
   badge: {fileID: 0}
   addToDefaults: 1
