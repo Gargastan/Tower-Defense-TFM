@@ -4,8 +4,9 @@ using UnityEngine;
 
 public class GameManager : Singleton<GameManager>
 {
-    [SerializeField] private AudioClip pauseSFX, unpauseSFX;
+    [SerializeField] private AudioClip pauseSFX, unpauseSFX,baseHurtSFX,hpWarningSFX, gameOverSFX;
     [SerializeField] private TMP_Text healthText, moneyText;
+    [SerializeField] private GameObject gameOverScreen, pauseButton;
     public bool IsGamePaused { get; private set; }
     public int playerHealth { get; private set; } = 10;
     public int playerMoney { get; private set; } = 100;
@@ -13,6 +14,8 @@ public class GameManager : Singleton<GameManager>
 
     private void Start()
     {
+        pauseButton.SetActive(true);
+        gameOverScreen.SetActive(false);
         StartCoroutine(EnemyWaves());
         healthText.text = playerHealth.ToString();
         moneyText.text = playerMoney.ToString();
@@ -28,7 +31,21 @@ public class GameManager : Singleton<GameManager>
         switch (valueType)
         {
             case "Health":
+                int healthBeforeChange = playerHealth;
                 playerHealth += amount;
+                if (playerHealth < healthBeforeChange)
+                {
+                    if (playerHealth <= 0)
+                    {
+                        Debug.Log("Game Over!");
+                        GameOver();
+                    }
+                    else if (playerHealth <= 2)
+                    {
+                        AudioManager.Instance.PlayEffect(hpWarningSFX);
+                    }
+                    else AudioManager.Instance.PlayEffect(baseHurtSFX,0.6f,0.9f,1.1f);
+                }
                 break;
             case "Money":
                 playerMoney += amount;
@@ -43,11 +60,6 @@ public class GameManager : Singleton<GameManager>
         healthText.text = playerHealth.ToString();
         moneyText.text = playerMoney.ToString();
 
-        if (playerHealth <= 0)
-        {
-            Debug.Log("Game Over!");
-            // Implement game over logic here
-        }
     }
 
     private IEnumerator EnemyWaves()
@@ -78,4 +90,15 @@ public class GameManager : Singleton<GameManager>
         IsGamePaused = false;
         Time.timeScale = 1f;
     }
+
+    private void GameOver()
+    {
+        AudioManager.Instance.ToggleSoundPause("All", true);
+        AudioManager.Instance.PlayEffect(gameOverSFX);
+        Time.timeScale = 0f;
+        pauseButton.SetActive(false);
+        gameOverScreen.SetActive(true);
+    }
+
+
 }
