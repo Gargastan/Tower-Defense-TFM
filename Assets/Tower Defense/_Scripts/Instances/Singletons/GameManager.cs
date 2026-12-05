@@ -9,14 +9,26 @@ public class GameManager : Singleton<GameManager>
     [SerializeField] private GameObject gameOverScreen, pauseButton;
     public bool IsGamePaused { get; private set; }
     public int playerHealth { get; private set; } = 10;
-    public int playerMoney { get; private set; } = 100;
+    public int playerMoney { get; private set; } = 150;
     public int playerLevel { get; private set; } = 1;
+    public int numberOfWaves { get; private set; } = 5;
+
+    private void OnDisable()
+    {
+        IsGamePaused = false;
+    }
+
+    private void OnEnable()
+    {
+        IsGamePaused = false;
+    }
+
 
     private void Start()
     {
         pauseButton.SetActive(true);
         gameOverScreen.SetActive(false);
-        StartCoroutine(EnemyWaves());
+        StartEnemyWaves();
         healthText.text = playerHealth.ToString();
         moneyText.text = playerMoney.ToString();
     }
@@ -62,17 +74,20 @@ public class GameManager : Singleton<GameManager>
 
     }
 
-    private IEnumerator EnemyWaves()
+    private void StartEnemyWaves() 
     {
-        while (true)
-        {
-            if (!IsGamePaused)
-            {
-                StartCoroutine(EnemyManager.Instance.GenerateWave());
-            }
+        StartCoroutine(EnemyManager.Instance.GenerateWave());
+    }
 
-            yield return new WaitForSeconds(playerLevel*20 +8); 
-        }
+    public void EndLevel()
+    {
+        // TO BE IMPLEMENTED: Victory screen.
+        Debug.Log("Level Complete!");
+        AudioManager.Instance.ToggleSoundPause("All", true);
+        IsGamePaused = true;
+        Time.timeScale = 0f;
+        pauseButton.SetActive(false);
+        gameOverScreen.SetActive(true);
     }
 
     public void PauseGame()
@@ -95,10 +110,9 @@ public class GameManager : Singleton<GameManager>
     {
         AudioManager.Instance.ToggleSoundPause("All", true);
         AudioManager.Instance.PlayEffect(gameOverSFX);
+        IsGamePaused = true;
         Time.timeScale = 0f;
         pauseButton.SetActive(false);
         gameOverScreen.SetActive(true);
     }
-
-
 }

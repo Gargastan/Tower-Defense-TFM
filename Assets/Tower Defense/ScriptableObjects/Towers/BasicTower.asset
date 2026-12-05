@@ -20,4 +20,7 @@ MonoBehaviour:
   range: 3
   fireRate: 1
   projectile: {fileID: 7363498873260652093, guid: 0b50a91ca41c4a349af4b6040a724348, type: 3}
-  cost: 0
+  extraAttribute1: 0
+  extraAttribute2: 0
+  extraAttribute3: 0
+  cost: 100

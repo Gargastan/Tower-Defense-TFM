@@ -14,6 +14,10 @@ public abstract class Enemy : MonoBehaviour
 
     private Path currentPath;
 
+    private void OnDisable()
+    {
+        EnemyManager.Instance.SpawnedEnemies.Remove(this);
+    }
 
     public void Initialize(Path path)
     {

@@ -1,26 +1,32 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class EnemyManager : Singleton<EnemyManager>
 {
     [SerializeField] private Enemy[] enemyPrefabs;
-    //public List<Enemy> Enemies = new List<Enemy>();
+    private List<Enemy> spawnedEnemies = new List<Enemy>();
+    public List<Enemy> SpawnedEnemies => spawnedEnemies;
+
+    [SerializeField] private TextMeshProUGUI waveDisplay;
+    public int currentWave { get; private set; } = 0;
 
     private Transform enemySpawn;
 
     private int waveBudget = 0;
 
-    private void OnEnable()
+    private void Start()
     {
         enemySpawn = GameObject.FindGameObjectWithTag("EnemySpawn").transform;
+        waveDisplay.text = $"Wave: 0 / {GameManager.Instance.numberOfWaves}";
     }
 
     /// <summary>
     /// An arbitrary number that increases with the player's level, used to determine how many enemies can be spawned in a wave.
     /// </summary>
     /// <returns></returns>
-    private int maxBudget() { return waveBudget + 10 * GameManager.Instance.playerLevel; }
+    private int maxBudget() { return waveBudget + 3 * GameManager.Instance.playerLevel; }
     /// <summary>
     /// The cost of an enemy is calculated by 1/10th of its health + its damage + its speed - 2.
     /// </summary>
@@ -55,13 +61,45 @@ public class EnemyManager : Singleton<EnemyManager>
             {
 
                 Enemy enemy = Instantiate(enemyPrefabs[randomIndex], enemySpawn.position, enemySpawn.rotation);
+                spawnedEnemies.Add(enemy);
                 enemy.Initialize(LevelPathing.Instance.GetPath(Random.Range(0, LevelPathing.Instance.PathCount)));
                 currentBudget -= enemyCosts[randomIndex];
                 Debug.Log($"Spawned {enemy.name} with cost {enemyCosts[randomIndex]}. Remaining budget: {currentBudget}");
             }
-
             yield return new WaitForSeconds(2f);
         }
+        GameManager.Instance.ChangeValue("Level", 1);
+        if(currentWave >= GameManager.Instance.numberOfWaves)
+        {
+            StartCoroutine(CheckForEnd());
+            StopCoroutine(GenerateWave());
+            yield break;
+        }
         StopCoroutine(GenerateWave());
+        StartCoroutine(WaveCooldown());
+    }
+
+    /// <summary>
+    /// Checks if there are any spawned enemies left. If there are no spawned enemies, it calls the EndLevel method from the GameManager and stops. This is used to determine when a level has been completed.
+    /// </summary>
+    /// <returns></returns>
+    private IEnumerator CheckForEnd()
+    {
+        while (spawnedEnemies.Count > 0)
+            yield return null;
+
+        GameManager.Instance.EndLevel();
+    }
+
+    /// <summary>
+    /// Waits for 8 seconds before starting the next wave of enemies. This allows for a brief pause between waves, giving the player time to prepare their defenses.
+    /// </summary>
+    /// <returns></returns>
+    private IEnumerator WaveCooldown()
+    {
+        yield return new WaitForSeconds(8f);
+        waveDisplay.text = $"Wave: {++currentWave} / {GameManager.Instance.numberOfWaves}";
+
+        StartCoroutine(GenerateWave());
     }
 }

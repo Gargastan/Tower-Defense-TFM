@@ -9,12 +9,13 @@ public abstract class Tower : MonoBehaviour
     [SerializeField] private List<TowerData> _towerData;
     public List<TowerData> MyTowerData => _towerData;
 
-    protected TowerData _currentData;
+    public TowerData _currentData { get; private set; }
 
     [SerializeField] protected TargetingPriority _targetingPriority;
 
-    protected TowerRank _myTowerRank;
-    
+    private TowerRank _myTowerRank;
+    public TowerRank MyTowerRank => _myTowerRank;
+
     protected List<Enemy> _enemiesInRange = new List<Enemy>();
 
     protected Enemy _towerTarget;
@@ -22,6 +23,7 @@ public abstract class Tower : MonoBehaviour
     protected CircleCollider2D _circleCollider;
 
     private bool _canAttack = true;
+
 
     private void OnEnable()
     {

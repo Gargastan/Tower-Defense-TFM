@@ -233,7 +233,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1988124044, guid: e27385bc2a0725840be08cd77ab93664, type: 3}
+  m_Sprite: {fileID: -1453071590, guid: f88490d373c904d479dbfd77b74af620, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -824,7 +824,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -131643383, guid: e27385bc2a0725840be08cd77ab93664, type: 3}
+  m_Sprite: {fileID: -1712029860, guid: f88490d373c904d479dbfd77b74af620, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1186,7 +1186,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: Level_1
+          m_StringArgument: Level1
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1647452327
@@ -1209,7 +1209,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -5677451655352235763, guid: e27385bc2a0725840be08cd77ab93664, type: 3}
+  m_Sprite: {fileID: -962103982582553048, guid: f88490d373c904d479dbfd77b74af620, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: e27385bc2a0725840be08cd77ab93664
+guid: f88490d373c904d479dbfd77b74af620
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5677451655352235763
-    second: Buttons-Sheet_0
+      213: -962103982582553048
+    second: Buttons-Sheet 1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,7 +100,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Buttons-Play
+      name: Buttons-Sheet 1_0
       rect:
         serializedVersion: 2
         x: 0
@@ -115,14 +115,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d09c645ccc3a531b0800000000000000
-      internalID: -5677451655352235763
+      spriteID: 826ad29768be5a2f0800000000000000
+      internalID: -962103982582553048
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Buttons-Quit
+      name: Buttons-Sheet 1_2
       rect:
         serializedVersion: 2
         x: 0
@@ -137,14 +137,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 08d82f6574d53184497aa93ffc1844b8
-      internalID: 1988124044
+      spriteID: 0e7edc640b652c54db09576c3dc412c2
+      internalID: -1453071590
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Buttons-Pause
+      name: Buttons-Sheet 1_4
       rect:
         serializedVersion: 2
         x: 0
@@ -159,14 +159,58 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7c7b5e17d364e6240b04dba30fb11a91
-      internalID: -1454318154
+      spriteID: 81fa6d56c0f544f439309ad64defc00d
+      internalID: -1478470753
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Buttons-Settings
+      name: Buttons-Sheet 1_5
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1bca3366cd94ac4cb1e71df107eed06
+      internalID: 1296152456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Buttons-Sheet 1_6
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 32
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 019e7ee590bd57c41ab4751feacfb81f
+      internalID: 1709130874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Buttons-Sheet 1_7
       rect:
         serializedVersion: 2
         x: 0
@@ -181,14 +225,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 91ab6d9e1df12e44cb0878af15781d41
-      internalID: -131643383
+      spriteID: d4a721d497437c04c9d0c2ac08e11912
+      internalID: -1712029860
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Buttons-Mute
+      name: Buttons-Sheet 1_8
       rect:
         serializedVersion: 2
         x: 0
@@ -203,14 +247,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5ddd6b90772c0de49aa1e60ceccffbd8
-      internalID: -1461642283
+      spriteID: 53688823002192447811992beb63d1eb
+      internalID: -1529182324
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Buttons-Unmute
+      name: Buttons-Sheet 1_9
       rect:
         serializedVersion: 2
         x: 16
@@ -225,8 +269,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 68d453a7a834e5d41b03b4201206c9b2
-      internalID: -1381037664
+      spriteID: 7a3fedc16e5309741bc7ec0e6c8f00cd
+      internalID: -149599378
       vertices: []
       indices: 
       edges: []
@@ -235,7 +279,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 761022f86168f4c4aa8d7d057e095ece
+    spriteID: 2c101d0dae0212e4bba680caf7805770
     internalID: 0
     vertices: []
     indices: 
@@ -247,14 +291,16 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":16.0,"y":16.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Buttons-Mute: -1461642283
-      Buttons-Pause: -1454318154
-      Buttons-Play: -5677451655352235763
-      Buttons-Quit: 1988124044
-      Buttons-Settings: -131643383
-      Buttons-Sheet_1: -1651712255
-      Buttons-Sheet_3: -60177671
-      Buttons-Unmute: -1381037664
+      Buttons-Sheet 1_0: -962103982582553048
+      Buttons-Sheet 1_1: -1311658033
+      Buttons-Sheet 1_2: -1453071590
+      Buttons-Sheet 1_3: 2131262347
+      Buttons-Sheet 1_4: -1478470753
+      Buttons-Sheet 1_5: 1296152456
+      Buttons-Sheet 1_6: 1709130874
+      Buttons-Sheet 1_7: -1712029860
+      Buttons-Sheet 1_8: -1529182324
+      Buttons-Sheet 1_9: -149599378
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
