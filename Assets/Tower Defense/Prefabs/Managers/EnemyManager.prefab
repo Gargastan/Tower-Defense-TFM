@@ -44,4 +44,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88f868b3356210242b66ec0233866594, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyManager
-  enemyList: []
+  enemyPrefabs: []
+  waveDisplay: {fileID: 0}
+  eventDisplay: {fileID: 0}
+  waveStartSFX: {fileID: 8300000, guid: dab3651e57454d5478b06606864fdf82, type: 3}
+  waveEndSFX: {fileID: 8300000, guid: c2366c9e9e0a8ad46b758333c078ef37, type: 3}

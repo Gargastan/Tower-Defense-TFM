@@ -16,7 +16,8 @@ public abstract class Enemy : MonoBehaviour
 
     private void OnDisable()
     {
-        EnemyManager.Instance.SpawnedEnemies.Remove(this);
+        if (EnemyManager.Instance != null && EnemyManager.Instance.SpawnedEnemies.Contains(this))
+            EnemyManager.Instance.SpawnedEnemies.Remove(this);
     }
 
     public void Initialize(Path path)
@@ -34,7 +35,9 @@ public abstract class Enemy : MonoBehaviour
 
     public void TakeDamage(float damage)
     {
-        //AudioManager.Instance.PlayEffect(MyEnemyData.EnemyHitSFX, 1, 0.9f, 1.1f, false);
+        if(CurrentHealth <= 0) return;
+        SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
+        if (spriteRenderer != null) EnemyManager.Instance.DamageVisual(spriteRenderer);
 
         CurrentHealth -= damage;
 
@@ -44,6 +47,7 @@ public abstract class Enemy : MonoBehaviour
             Die();
         }
     }
+
     private void Die()
     {
         AudioManager.Instance.PlayEffect(MyEnemyData.EnemyDeathSFX, 1, 0.9f, 1.1f, false);
@@ -73,6 +77,9 @@ public abstract class Enemy : MonoBehaviour
     {
         if (other.gameObject.CompareTag("PlayerBase"))
         {
+            SpriteRenderer spriteRenderer = other.gameObject.GetComponent<SpriteRenderer>();
+            if (spriteRenderer != null) EnemyManager.Instance.DamageVisual(spriteRenderer);
+
             GameManager.Instance.ChangeValue("Health", -_enemyData.EnemyDamage);
             Destroy(gameObject);
         }

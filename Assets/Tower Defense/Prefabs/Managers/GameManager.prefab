@@ -49,7 +49,9 @@ MonoBehaviour:
   baseHurtSFX: {fileID: 8300000, guid: 73b9e8b0f08148844bd3c5ba13081e57, type: 3}
   hpWarningSFX: {fileID: 8300000, guid: 4c510f021e334bc4fbcc12981e2b80dc, type: 3}
   gameOverSFX: {fileID: 8300000, guid: 6315083bd9362ef4d8bd2c36dff6acea, type: 3}
+  victorySFX: {fileID: 8300000, guid: 29bf38efe3af8204f993c84c1325c159, type: 3}
   healthText: {fileID: 0}
   moneyText: {fileID: 0}
   gameOverScreen: {fileID: 0}
+  victoryScreen: {fileID: 0}
   pauseButton: {fileID: 0}

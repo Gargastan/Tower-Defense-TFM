@@ -9,12 +9,14 @@ public class EnemyManager : Singleton<EnemyManager>
     private List<Enemy> spawnedEnemies = new List<Enemy>();
     public List<Enemy> SpawnedEnemies => spawnedEnemies;
 
-    [SerializeField] private TextMeshProUGUI waveDisplay;
+    [SerializeField] private TextMeshProUGUI waveDisplay, eventDisplay;
     public int currentWave { get; private set; } = 0;
 
     private Transform enemySpawn;
 
     private int waveBudget = 0;
+
+    [SerializeField] private AudioClip waveStartSFX, waveEndSFX;
 
     private void Start()
     {
@@ -40,7 +42,10 @@ public class EnemyManager : Singleton<EnemyManager>
     /// </summary>
     public IEnumerator GenerateWave()
     {
+        AudioManager.Instance.PlayEffect(waveStartSFX);
         yield return new WaitForSeconds(2f);
+
+        waveDisplay.text = $"Wave: {++currentWave} / {GameManager.Instance.numberOfWaves}";
 
         int currentBudget = maxBudget();
         int[] enemyCosts = new int[enemyPrefabs.Length];
@@ -69,18 +74,14 @@ public class EnemyManager : Singleton<EnemyManager>
             yield return new WaitForSeconds(2f);
         }
         GameManager.Instance.ChangeValue("Level", 1);
-        if(currentWave >= GameManager.Instance.numberOfWaves)
-        {
-            StartCoroutine(CheckForEnd());
-            StopCoroutine(GenerateWave());
-            yield break;
-        }
-        StopCoroutine(GenerateWave());
-        StartCoroutine(WaveCooldown());
+     
+        StartCoroutine(CheckForEnd());
     }
 
     /// <summary>
-    /// Checks if there are any spawned enemies left. If there are no spawned enemies, it calls the EndLevel method from the GameManager and stops. This is used to determine when a level has been completed.
+    /// Checks if all enemies have been defeated and determines whether to end the level or start a new wave. 
+    /// If all enemies are defeated and the game is not over, it displays a message indicating that the current wave has been completed, waits for a few seconds, and then starts the next wave if there are more waves remaining.
+    /// If all waves have been completed, it ends the level.
     /// </summary>
     /// <returns></returns>
     private IEnumerator CheckForEnd()
@@ -88,18 +89,63 @@ public class EnemyManager : Singleton<EnemyManager>
         while (spawnedEnemies.Count > 0)
             yield return null;
 
-        GameManager.Instance.EndLevel();
+        if (GameManager.Instance.IsGameOver)
+            yield break;
+
+        else if(currentWave >= GameManager.Instance.numberOfWaves) 
+            GameManager.Instance.EndLevel();
+
+        else
+        {
+            eventDisplay.text = "Wave " + currentWave + " completed!";
+
+            yield return new WaitForSeconds(1f);
+
+           StartCoroutine(Fade(eventDisplay.GetComponent<CanvasGroup>(), 0f, 1f, 1f));
+
+            AudioManager.Instance.PlayEffect(waveEndSFX);
+
+            yield return new WaitForSeconds(3f);
+
+            StartCoroutine(Fade(eventDisplay.GetComponent<CanvasGroup>(), 1f, 0f, 1f));
+
+            yield return new WaitForSeconds(4f);
+
+            StartCoroutine(GenerateWave());
+        }
+        
+    }
+    private IEnumerator Fade(CanvasGroup group, float start, float end, float duration)
+    {
+        float elapsedTime = 0f;
+        while (elapsedTime < duration)
+        {
+            elapsedTime += Time.deltaTime;
+            group.alpha = Mathf.Lerp(start, end, elapsedTime / duration);
+            yield return null;
+        }
+        group.alpha = end;
     }
 
     /// <summary>
-    /// Waits for 8 seconds before starting the next wave of enemies. This allows for a brief pause between waves, giving the player time to prepare their defenses.
+    /// Starts a visual effect on the given SpriteRenderer to indicate that it has taken damage. The effect consists of flashing the sprite red for a brief moment before returning to its original color.
     /// </summary>
-    /// <returns></returns>
-    private IEnumerator WaveCooldown()
+    /// <param name="spriteRenderer">The SpriteRenderer to apply the damage visual effect to.</param>
+    public void DamageVisual(SpriteRenderer spriteRenderer)
     {
-        yield return new WaitForSeconds(8f);
-        waveDisplay.text = $"Wave: {++currentWave} / {GameManager.Instance.numberOfWaves}";
+        StartCoroutine(FlashRed(spriteRenderer));
+    }
 
-        StartCoroutine(GenerateWave());
+    /// <summary>
+    /// Coroutine called by DamageVisual.
+    /// </summary>
+    /// <param name="spriteRenderer">The SpriteRenderer to apply the damage visual effect to.</param>
+    /// <returns></returns>
+    private IEnumerator FlashRed(SpriteRenderer spriteRenderer)
+    {
+        spriteRenderer.color = Color.red;
+        yield return new WaitForSeconds(0.1f);
+        if (spriteRenderer != null)
+            spriteRenderer.color = Color.white;
     }
 }

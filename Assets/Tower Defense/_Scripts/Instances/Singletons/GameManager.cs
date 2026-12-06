@@ -4,9 +4,11 @@ using UnityEngine;
 
 public class GameManager : Singleton<GameManager>
 {
-    [SerializeField] private AudioClip pauseSFX, unpauseSFX,baseHurtSFX,hpWarningSFX, gameOverSFX;
+    [SerializeField] private AudioClip pauseSFX, unpauseSFX,baseHurtSFX,hpWarningSFX, gameOverSFX, victorySFX;
     [SerializeField] private TMP_Text healthText, moneyText;
-    [SerializeField] private GameObject gameOverScreen, pauseButton;
+    [SerializeField] private GameObject gameOverScreen, victoryScreen, pauseButton;
+
+    public bool IsGameOver { get; private set; } = false;
     public bool IsGamePaused { get; private set; }
     public int playerHealth { get; private set; } = 10;
     public int playerMoney { get; private set; } = 150;
@@ -16,6 +18,7 @@ public class GameManager : Singleton<GameManager>
     private void OnDisable()
     {
         IsGamePaused = false;
+        IsGameOver = false;
     }
 
     private void OnEnable()
@@ -49,6 +52,7 @@ public class GameManager : Singleton<GameManager>
                 {
                     if (playerHealth <= 0)
                     {
+                        IsGameOver = true;
                         Debug.Log("Game Over!");
                         GameOver();
                     }
@@ -81,9 +85,20 @@ public class GameManager : Singleton<GameManager>
 
     public void EndLevel()
     {
-        // TO BE IMPLEMENTED: Victory screen.
         Debug.Log("Level Complete!");
         AudioManager.Instance.ToggleSoundPause("All", true);
+        AudioManager.Instance.PlayEffect(victorySFX);
+        IsGamePaused = true;
+        IsGameOver = true;
+        Time.timeScale = 0f;
+        pauseButton.SetActive(false);
+        victoryScreen.SetActive(true);
+    }
+
+    private void GameOver()
+    {
+        AudioManager.Instance.ToggleSoundPause("All", true);
+        AudioManager.Instance.PlayEffect(gameOverSFX);
         IsGamePaused = true;
         Time.timeScale = 0f;
         pauseButton.SetActive(false);
@@ -106,13 +121,5 @@ public class GameManager : Singleton<GameManager>
         Time.timeScale = 1f;
     }
 
-    private void GameOver()
-    {
-        AudioManager.Instance.ToggleSoundPause("All", true);
-        AudioManager.Instance.PlayEffect(gameOverSFX);
-        IsGamePaused = true;
-        Time.timeScale = 0f;
-        pauseButton.SetActive(false);
-        gameOverScreen.SetActive(true);
-    }
+    
 }

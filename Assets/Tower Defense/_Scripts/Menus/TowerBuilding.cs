@@ -52,6 +52,14 @@ public class TowerBuilding : MonoBehaviour
     /// <param name="index"> The index of the tower prefab in the towerPrefabs list. </param>
     public void SetCurrentTower(int index)
     {
+        if(!isDisplaying)
+        {
+            currentTowerCost = currentTower.GetComponent<Tower>().MyTowerData[(int)TowerRank.Base].TowerCost;
+            ToggleDisplay();
+            spriteRenderer.gameObject.SetActive(true);
+            StartCoroutine(DisplayTower());
+
+        }
         if (index - 1 < 0 || index - 1 >= towerPrefabs.Count)
         {
             Debug.LogWarning("Invalid tower index.");
@@ -72,23 +80,12 @@ public class TowerBuilding : MonoBehaviour
         while (true)
         {
             // No tower selected: nothing to show or place.
-            if (currentTower == null)
-            {
-                canPlaceHere = false;
-                textMeshPro.text = "";
-            }
+            if (currentTower==null) textMeshPro.text = "";
             else
             {
                 // Always show the selected tower, even if it can't be placed.
                 spriteRenderer.sprite = currentTower.GetComponent<SpriteRenderer>().sprite;
-                currentTowerCost = currentTower.GetComponent<Tower>().MyTowerData[(int)TowerRank.Base].TowerCost;
-
-                bool overUI = EventSystem.current.IsPointerOverGameObject();
-                bool tooExpensive = currentTowerCost > GameManager.Instance.playerMoney;
-
-                if (tooExpensive) textMeshPro.color = Color.red;
-                else textMeshPro.color = Color.yellow;
-                canPlaceHere = !overUI && !tooExpensive;
+                
             }
 
 
@@ -98,7 +95,7 @@ public class TowerBuilding : MonoBehaviour
             if(currentTower!=null) textMeshPro.text = currentTowerCost + "$";
 
             // Change the color of the tower being placed to indicate whether it can be placed or not.
-            if (!canPlaceHere)
+            if (!CheckPlacementValidity())
             {
                 spriteRenderer.color = new Color(1, 0, 0, 0.5f);
             }
@@ -108,7 +105,7 @@ public class TowerBuilding : MonoBehaviour
             }
 
             // Prevents placing a tower when clicking on UI elements, when you are not allowed to place a tower, or when no tower is selected.
-            if (Input.GetMouseButtonDown(0) && canPlaceHere && currentTower!=null) PlaceTower();
+            if (Input.GetMouseButtonDown(0) && CheckPlacementValidity() && currentTower!=null) PlaceTower();
             else if (Input.GetMouseButtonDown(0))Debug.Log("Cannot place tower here.");
 
             // Wait for the next frame before continuing the loop.
@@ -128,6 +125,20 @@ public class TowerBuilding : MonoBehaviour
         GameManager.Instance.ChangeValue("Money", -currentTower.GetComponent<Tower>().MyTowerData[(int)TowerRank.Base].TowerCost);
 
         GameObject newTower = Instantiate(currentTower, mousePosition, Quaternion.identity);
-        
+
+        ToggleDisplay();
+
+    }
+
+    private bool CheckPlacementValidity()
+    {
+        BoxCollider2D buildSize = spriteRenderer.gameObject.GetComponentInChildren<BoxCollider2D>();
+
+        bool overUI = EventSystem.current.IsPointerOverGameObject();
+        bool tooExpensive = currentTowerCost > GameManager.Instance.playerMoney;
+
+        if (tooExpensive) textMeshPro.color = Color.red;
+        else textMeshPro.color = Color.yellow;
+        return !overUI && !tooExpensive;
     }
 }
