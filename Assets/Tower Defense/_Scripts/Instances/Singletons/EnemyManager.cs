@@ -35,7 +35,7 @@ public class EnemyManager : Singleton<EnemyManager>
     /// </summary>
     /// <param name="enemy">The enemy to calculate the cost for.</param>
     /// <returns>The calculated cost of the enemy.</returns>
-    private int enemyCost(Enemy enemy) { return Mathf.Max(1,Mathf.RoundToInt(enemy.MyEnemyData.EnemyHealth*enemy.MyEnemyData.EnemySpeed)/5 + Mathf.RoundToInt(enemy.MyEnemyData.EnemyDamage) - 2); }
+    private int enemyCost(Enemy enemy) { return Mathf.RoundToInt(Mathf.Max(1,Mathf.RoundToInt(enemy.MyEnemyData.EnemyHealth/2 *enemy.MyEnemyData.EnemySpeed/4) + Mathf.RoundToInt(enemy.MyEnemyData.EnemyDamage) - 2)); }
 
     /// <summary>
     /// A method that generates a wave of enemies based on the current budget.
