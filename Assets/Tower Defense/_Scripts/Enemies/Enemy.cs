@@ -12,7 +12,8 @@ public abstract class Enemy : MonoBehaviour
 
     public float CurrentHealth { get; private set; }
 
-    private Path currentPath;
+    private protected Path currentPath;
+    protected int currentWaypointIndex;
 
     private void OnDisable()
     {
@@ -63,10 +64,11 @@ public abstract class Enemy : MonoBehaviour
         for (int i = 1; i < waypoints.Length; i++)
         {
             Vector3 targetPos = waypoints[i].position;
+            currentWaypointIndex = i;
 
             while (transform.position != targetPos)
             {
-                transform.position = Vector3.MoveTowards(transform.position, targetPos, _enemyData.EnemySpeed * Time.deltaTime);
+                transform.position = Vector3.MoveTowards(transform.position, targetPos, _enemyData.EnemySpeed/2 * Time.deltaTime);
                 yield return null;
             }
         }

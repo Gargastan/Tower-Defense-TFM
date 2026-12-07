@@ -54,7 +54,6 @@ public class TowerBuilding : MonoBehaviour
     {
         if(!isDisplaying)
         {
-            currentTowerCost = currentTower.GetComponent<Tower>().MyTowerData[(int)TowerRank.Base].TowerCost;
             ToggleDisplay();
             spriteRenderer.gameObject.SetActive(true);
             StartCoroutine(DisplayTower());
@@ -69,6 +68,9 @@ public class TowerBuilding : MonoBehaviour
             return;
         }
         currentTower = towerPrefabs[index - 1];
+
+        currentTowerCost = currentTower.GetComponent<Tower>().MyTowerData[(int)TowerRank.Base].TowerCost;
+
     }
 
     /// <summary>

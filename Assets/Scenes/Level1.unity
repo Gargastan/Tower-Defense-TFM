@@ -3893,12 +3893,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3570167471124894555, guid: b052a7116dce8c241941c874c5095e2b, type: 3}
       propertyPath: enemyPrefabs.Array.size
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3570167471124894555, guid: b052a7116dce8c241941c874c5095e2b, type: 3}
       propertyPath: 'enemyPrefabs.Array.data[0]'
       value: 
       objectReference: {fileID: 6560680864970205271, guid: 32431803ffe90af41b11046dd1f81e97, type: 3}
+    - target: {fileID: 3570167471124894555, guid: b052a7116dce8c241941c874c5095e2b, type: 3}
+      propertyPath: 'enemyPrefabs.Array.data[1]'
+      value: 
+      objectReference: {fileID: 6560680864970205271, guid: 173e05d3bc91bac4d9c0a0460a8cb63b, type: 3}
     - target: {fileID: 7484467035333251051, guid: b052a7116dce8c241941c874c5095e2b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -7425,7 +7429,7 @@ GameObject:
   - component: {fileID: 1833322684}
   - component: {fileID: 1833322683}
   m_Layer: 0
-  m_Name: Retry Button
+  m_Name: Next Level Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7497,14 +7501,14 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1300715041}
         m_TargetAssemblyTypeName: PauseMenu, Assembly-CSharp
-        m_MethodName: Retry
-        m_Mode: 1
+        m_MethodName: NextLevel
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: Level2
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1833322684

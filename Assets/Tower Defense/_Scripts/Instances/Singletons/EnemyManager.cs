@@ -14,7 +14,7 @@ public class EnemyManager : Singleton<EnemyManager>
 
     private Transform enemySpawn;
 
-    private int waveBudget = 0;
+    private int waveBudget = 5;
 
     [SerializeField] private AudioClip waveStartSFX, waveEndSFX;
 
@@ -28,7 +28,7 @@ public class EnemyManager : Singleton<EnemyManager>
     /// An arbitrary number that increases with the player's level, used to determine how many enemies can be spawned in a wave.
     /// </summary>
     /// <returns></returns>
-    private int maxBudget() { return waveBudget + 3 * GameManager.Instance.playerLevel; }
+    private int maxBudget() { return waveBudget + 5 * GameManager.Instance.playerLevel; }
     /// <summary>
     /// The cost of an enemy is calculated by 1/10th of its health + its damage + its speed - 2.
     /// </summary>
@@ -43,7 +43,7 @@ public class EnemyManager : Singleton<EnemyManager>
     public IEnumerator GenerateWave()
     {
         AudioManager.Instance.PlayEffect(waveStartSFX);
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(1.5f);
 
         waveDisplay.text = $"Wave: {++currentWave} / {GameManager.Instance.numberOfWaves}";
 
@@ -57,11 +57,11 @@ public class EnemyManager : Singleton<EnemyManager>
         {
             affordableUnits.Clear();
             for (int i = 0; i < enemyCosts.Length; i++)
-                if (enemyCosts[i] <= currentBudget) affordableUnits.Add(i);
+                if (enemyCosts[i] <= currentBudget && i <= currentWave-1) affordableUnits.Add(i);
 
             if (affordableUnits.Count == 0) break;
 
-            int randomIndex = Random.Range(0, enemyPrefabs.Length);
+            int randomIndex = affordableUnits[Random.Range(0, affordableUnits.Count)];
             if (enemyCosts[randomIndex] <= currentBudget)
             {
 
