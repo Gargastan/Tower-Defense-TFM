@@ -10,6 +10,8 @@ public class GameManager : Singleton<GameManager>
 
     public bool IsGameOver { get; private set; } = false;
     public bool IsGamePaused { get; private set; }
+
+    private int currentLevel = 1;
     public int playerHealth { get; private set; } = 10;
     public int playerMoney { get; private set; } = 75;
     public int playerLevel { get; private set; } = 1;
@@ -29,6 +31,7 @@ public class GameManager : Singleton<GameManager>
 
     private void Start()
     {
+        playerHealth = 10;
         pauseButton.SetActive(true);
         gameOverScreen.SetActive(false);
         StartEnemyWaves();
@@ -86,6 +89,8 @@ public class GameManager : Singleton<GameManager>
     public void EndLevel()
     {
         Debug.Log("Level Complete!");
+        currentLevel++;
+        playerMoney = 75 * currentLevel;
         AudioManager.Instance.ToggleSoundPause("All", true);
         AudioManager.Instance.PlayEffect(victorySFX);
         IsGamePaused = true;

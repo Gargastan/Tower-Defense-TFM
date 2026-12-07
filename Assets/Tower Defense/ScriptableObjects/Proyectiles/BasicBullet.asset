@@ -16,7 +16,7 @@ MonoBehaviour:
   projectileSprite: {fileID: -4346244404228752641, guid: f7734f14a1b9fe64d83fea35e5855921, type: 3}
   projectileHitSFX: {fileID: 8300000, guid: 6e01592654c58864582efd608a48a16f, type: 3}
   projectileFlySFX: {fileID: 0}
-  damage: 1
+  damage: 0.4
   speed: 25
   size: 1
   pierceCount: 0

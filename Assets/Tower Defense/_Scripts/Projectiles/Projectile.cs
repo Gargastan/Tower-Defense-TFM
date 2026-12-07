@@ -8,6 +8,8 @@ public abstract class Projectile : MonoBehaviour
     [SerializeField] private ProjectileData _projectileData;
     public ProjectileData MyProjectileData => _projectileData;
 
+    public float TowerDamage;
+
     private bool hasHit = false;
 
     private void OnEnable()

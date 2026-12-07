@@ -29,7 +29,6 @@ public abstract class Tower : MonoBehaviour
     {
         towerAttackRange = GetComponent<CircleCollider2D>();
         ChangeTowerRank(TowerRank.Base);
-
     }
 
     private void Attack()

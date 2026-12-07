@@ -15,12 +15,12 @@ public class ScarabBehaviour : Enemy
 
     private IEnumerator ScarabBoost()
     {
-        CurrentSpeed *= 4f;
-        yield return new WaitForSeconds(2f);
+        CurrentSpeed *= 8f;
+        yield return new WaitForSeconds(1.5f);
         while (CurrentSpeed > MyEnemyData.EnemySpeed)
         {
             CurrentSpeed -= 0.2f;
-            yield return new WaitForSeconds(0.1f);
+            yield return new WaitForSeconds(0.02f);
         }
     }
 }

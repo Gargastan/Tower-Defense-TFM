@@ -16,7 +16,7 @@ MonoBehaviour:
   enemySprite: {fileID: -2049918756, guid: b25f7c8c630bcb145ac491b46fcadf39, type: 3}
   enemySpawnSFX: {fileID: 8300000, guid: 9af657552f5a57248890044ee9d48164, type: 3}
   enemyDeathSFX: {fileID: 8300000, guid: 9af657552f5a57248890044ee9d48164, type: 3}
-  maxHealth: 15
+  maxHealth: 20
   speed: 1
   damage: 3
   coinDrop: 20

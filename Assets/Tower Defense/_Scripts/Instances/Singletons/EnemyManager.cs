@@ -35,7 +35,7 @@ public class EnemyManager : Singleton<EnemyManager>
     /// </summary>
     /// <param name="enemy">The enemy to calculate the cost for.</param>
     /// <returns>The calculated cost of the enemy.</returns>
-    private int enemyCost(Enemy enemy) { return Mathf.RoundToInt(Mathf.Max(1,Mathf.RoundToInt(enemy.MyEnemyData.EnemyHealth/2 *enemy.MyEnemyData.EnemySpeed/4) + Mathf.RoundToInt(enemy.MyEnemyData.EnemyDamage) - 2)); }
+    private int enemyCost(Enemy enemy) { return Mathf.RoundToInt(Mathf.Max(1,Mathf.RoundToInt(Mathf.Max(1,enemy.MyEnemyData.EnemyHealth/2) * Mathf.Max(1,enemy.MyEnemyData.EnemySpeed/4)) + Mathf.RoundToInt(enemy.MyEnemyData.EnemyDamage) - 2)); }
 
     /// <summary>
     /// A method that generates a wave of enemies based on the current budget.
@@ -72,7 +72,7 @@ public class EnemyManager : Singleton<EnemyManager>
                 currentBudget -= enemyCosts[randomIndex];
                 Debug.Log($"Spawned {enemy.name} with cost {enemyCosts[randomIndex]}. Remaining budget: {currentBudget}");
             }
-            yield return new WaitForSeconds(2f);
+            yield return new WaitForSeconds(Mathf.Max(0.1f, 2 - currentWave * 0.3f));
         }
         GameManager.Instance.ChangeValue("Level", 1);
      

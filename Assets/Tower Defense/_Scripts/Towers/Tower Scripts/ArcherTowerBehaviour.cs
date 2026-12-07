@@ -6,5 +6,6 @@ public class ArcherTowerBehaviour : Tower
     {
         Projectile arrow = Instantiate(_currentData.TowerProjectile, transform.position, Quaternion.identity);
         arrow.transform.up = target.transform.position - transform.position;
+        arrow.TowerDamage = _currentData.TowerDamage;
     }
 }
