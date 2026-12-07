@@ -28,12 +28,12 @@ public class GhostBehaviour : Enemy
     }
 
     /// <summary>
-    /// 20% chance to teleport to the next waypoint when taking damage
+    /// 10% chance to teleport to the next waypoint when taking damage
     /// </summary>
     /// <param name="damage">The amount of damage taken</param>
     protected override void OnDamage(float damage)
     {
-        if (Random.Range(0, 10) < 2)
+        if (Random.Range(0, 10) < 1)
         {
             var waypoints = currentPath.waypoints;
             if (currentWaypointIndex >= waypoints.Length - 1) return;

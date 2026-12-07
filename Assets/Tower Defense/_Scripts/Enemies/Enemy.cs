@@ -5,12 +5,14 @@ using UnityEngine;
 [RequireComponent(typeof(ParticleSystem))]
 public abstract class Enemy : MonoBehaviour
 {
-    [SerializeField] private EnemyData _enemyData;
+    [SerializeField] private protected EnemyData _enemyData;
     public EnemyData MyEnemyData => _enemyData;
 
     private EnemyType _enemyType;
 
     public float CurrentHealth { get; private set; }
+
+    public float CurrentSpeed { get; protected set; }
 
     private protected Path currentPath;
     protected int currentWaypointIndex;
@@ -27,7 +29,13 @@ public abstract class Enemy : MonoBehaviour
         transform.position = path.waypoints[0].position;
         currentPath = path;
 
+        CurrentSpeed = _enemyData.EnemySpeed;
+
         AudioManager.Instance.PlayEffect(MyEnemyData.EnemySpawnSFX, 1, 0.9f, 1.1f, false);
+
+
+
+
 
         OnSpawn();
 
@@ -68,7 +76,7 @@ public abstract class Enemy : MonoBehaviour
 
             while (transform.position != targetPos)
             {
-                transform.position = Vector3.MoveTowards(transform.position, targetPos, _enemyData.EnemySpeed/2 * Time.deltaTime);
+                transform.position = Vector3.MoveTowards(transform.position, targetPos, CurrentSpeed/2 * Time.deltaTime);
                 yield return null;
             }
         }

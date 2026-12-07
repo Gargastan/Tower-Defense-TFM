@@ -93,7 +93,7 @@ public abstract class Tower : MonoBehaviour
 
     private IEnumerator TowerAttackCooldown()
     {
-        yield return new WaitForSeconds(_currentData.TowerFireRate);
+        yield return new WaitForSeconds(1/ _currentData.TowerFireRate);
         Attack();
     }
 

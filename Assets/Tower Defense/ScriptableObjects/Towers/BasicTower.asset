@@ -16,9 +16,9 @@ MonoBehaviour:
   towerSprite: {fileID: 21300000, guid: ca67146ce1798f24391d3df5f593ee83, type: 3}
   towerPlaceSFX: {fileID: 0}
   towerAttackSFX: {fileID: 0}
-  damage: 2
+  damage: 1.5
   range: 3
-  fireRate: 1
+  fireRate: 2
   projectile: {fileID: 7363498873260652093, guid: 0b50a91ca41c4a349af4b6040a724348, type: 3}
   extraAttribute1: 0
   extraAttribute2: 0

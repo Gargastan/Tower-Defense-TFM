@@ -8,6 +8,8 @@ public abstract class Projectile : MonoBehaviour
     [SerializeField] private ProjectileData _projectileData;
     public ProjectileData MyProjectileData => _projectileData;
 
+    private bool hasHit = false;
+
     private void OnEnable()
     {
         StartCoroutine(SelfDestruct());
@@ -25,8 +27,9 @@ public abstract class Projectile : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.gameObject.CompareTag("Enemy"))
+        if (other.gameObject.CompareTag("Enemy") && !hasHit)
         {
+            hasHit = true;
             AudioManager.Instance.PlayEffect(MyProjectileData.ProjectileHitSFX,0.5f,0.9f,1.1f,false);
             OnHit(other.gameObject.GetComponent<Enemy>());
         }

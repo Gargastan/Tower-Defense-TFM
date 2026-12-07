@@ -3894,7 +3894,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3570167471124894555, guid: b052a7116dce8c241941c874c5095e2b, type: 3}
       propertyPath: enemyPrefabs.Array.size
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3570167471124894555, guid: b052a7116dce8c241941c874c5095e2b, type: 3}
       propertyPath: 'enemyPrefabs.Array.data[0]'
@@ -3903,7 +3903,11 @@ PrefabInstance:
     - target: {fileID: 3570167471124894555, guid: b052a7116dce8c241941c874c5095e2b, type: 3}
       propertyPath: 'enemyPrefabs.Array.data[1]'
       value: 
-      objectReference: {fileID: 6560680864970205271, guid: 173e05d3bc91bac4d9c0a0460a8cb63b, type: 3}
+      objectReference: {fileID: -5965567251517472437, guid: 7934eae9b19eb584a9451cab0d068116, type: 3}
+    - target: {fileID: 3570167471124894555, guid: b052a7116dce8c241941c874c5095e2b, type: 3}
+      propertyPath: 'enemyPrefabs.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2444901746033888498, guid: 173e05d3bc91bac4d9c0a0460a8cb63b, type: 3}
     - target: {fileID: 7484467035333251051, guid: b052a7116dce8c241941c874c5095e2b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -6427,11 +6431,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8071241333275939087, guid: 3d91e560d9d8df54995ea691dbb558ce, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.5
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 8071241333275939087, guid: 3d91e560d9d8df54995ea691dbb558ce, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.5
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 8071241333275939087, guid: 3d91e560d9d8df54995ea691dbb558ce, type: 3}
       propertyPath: m_LocalPosition.z

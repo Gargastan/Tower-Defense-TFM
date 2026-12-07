@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff231fd818f03544483afa165712bd1c, type: 3}
+  m_Name: Scarab
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  enemyName: Scarab
+  enemySprite: {fileID: -2049918756, guid: b25f7c8c630bcb145ac491b46fcadf39, type: 3}
+  enemySpawnSFX: {fileID: 8300000, guid: 9af657552f5a57248890044ee9d48164, type: 3}
+  enemyDeathSFX: {fileID: 8300000, guid: 9af657552f5a57248890044ee9d48164, type: 3}
+  maxHealth: 15
+  speed: 1
+  damage: 3
+  coinDrop: 20

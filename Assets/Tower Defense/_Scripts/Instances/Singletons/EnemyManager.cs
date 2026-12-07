@@ -30,11 +30,12 @@ public class EnemyManager : Singleton<EnemyManager>
     /// <returns></returns>
     private int maxBudget() { return waveBudget + 5 * GameManager.Instance.playerLevel; }
     /// <summary>
-    /// The cost of an enemy is calculated by 1/10th of its health + its damage + its speed - 2.
+    /// This method calculates the cost of an enemy based on its health, speed, and damage. The cost is calculated as the sum of the enemy's health multiplied by its speed (divided by 10), plus its damage, minus 2.
+    /// The result is rounded to the nearest integer and clamped to a minimum value of 1.
     /// </summary>
     /// <param name="enemy">The enemy to calculate the cost for.</param>
     /// <returns>The calculated cost of the enemy.</returns>
-    private int enemyCost(Enemy enemy) { return Mathf.RoundToInt(enemy.MyEnemyData.EnemyHealth/10)+Mathf.RoundToInt(enemy.MyEnemyData.EnemyDamage)+Mathf.RoundToInt(enemy.MyEnemyData.EnemySpeed/2) - 2; }
+    private int enemyCost(Enemy enemy) { return Mathf.Max(1,Mathf.RoundToInt(enemy.MyEnemyData.EnemyHealth*enemy.MyEnemyData.EnemySpeed)/5 + Mathf.RoundToInt(enemy.MyEnemyData.EnemyDamage) - 2); }
 
     /// <summary>
     /// A method that generates a wave of enemies based on the current budget.
@@ -111,6 +112,7 @@ public class EnemyManager : Singleton<EnemyManager>
 
             yield return new WaitForSeconds(4f);
 
+            GameManager.Instance.ChangeValue("Money", 10 * currentWave);
             StartCoroutine(GenerateWave());
         }
         
