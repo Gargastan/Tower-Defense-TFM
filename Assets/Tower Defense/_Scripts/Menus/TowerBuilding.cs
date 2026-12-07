@@ -14,14 +14,15 @@ public class TowerBuilding : MonoBehaviour
 
     private Vector3 mousePosition = new Vector3();
 
-    [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] private SpriteRenderer spriteRenderer, rangeDisplay;
     private TextMeshPro textMeshPro;
 
-    private bool canPlaceHere = true, isDisplaying;
+    private bool isDisplaying;
 
     private void Start()
     {
         textMeshPro = spriteRenderer.GetComponentInChildren<TextMeshPro>();
+        rangeDisplay.gameObject.SetActive(false);
         spriteRenderer.gameObject.SetActive(false);
     }
 
@@ -34,6 +35,7 @@ public class TowerBuilding : MonoBehaviour
         if (isDisplaying)
         {
             spriteRenderer.gameObject.SetActive(true);
+            rangeDisplay.gameObject.SetActive(false);
             currentTower = null;
             StartCoroutine(DisplayTower());
         }
@@ -52,25 +54,26 @@ public class TowerBuilding : MonoBehaviour
     /// <param name="index"> The index of the tower prefab in the towerPrefabs list. </param>
     public void SetCurrentTower(int index)
     {
-        if(!isDisplaying)
-        {
-            ToggleDisplay();
-            spriteRenderer.gameObject.SetActive(true);
-            StartCoroutine(DisplayTower());
+        if (!isDisplaying) ToggleDisplay();
 
-        }
         if (index - 1 < 0 || index - 1 >= towerPrefabs.Count)
         {
             Debug.LogWarning("Invalid tower index.");
             textMeshPro.text = "";
             currentTower = null;
             spriteRenderer.sprite = null;
+            rangeDisplay.gameObject.SetActive(false);
             return;
         }
         currentTower = towerPrefabs[index - 1];
 
         currentTowerCost = currentTower.GetComponent<Tower>().MyTowerData[(int)TowerRank.Base].TowerCost;
 
+        CircleCollider2D range = currentTower.GetComponent<CircleCollider2D>();
+        float diameter = range.radius * 2f * currentTower.transform.localScale.x;
+        float parentScale = spriteRenderer.transform.lossyScale.x;
+        rangeDisplay.transform.localScale = Vector3.one * (diameter / parentScale);
+        rangeDisplay.gameObject.SetActive(true);
     }
 
     /// <summary>
@@ -79,22 +82,21 @@ public class TowerBuilding : MonoBehaviour
     /// <returns></returns>
     private IEnumerator DisplayTower()
     {
+       
         while (true)
         {
-            // No tower selected: nothing to show or place.
-            if (currentTower==null) textMeshPro.text = "";
-            else
+   
+            if (currentTower == null)
             {
-                // Always show the selected tower, even if it can't be placed.
-                spriteRenderer.sprite = currentTower.GetComponent<SpriteRenderer>().sprite;
-                
+                textMeshPro.text = "";
+                rangeDisplay.gameObject.SetActive(false);           
             }
-
+            else spriteRenderer.sprite = currentTower.GetComponent<SpriteRenderer>().sprite;
 
             // Update the position of the tower being placed to follow the mouse cursor.
             mousePosition = new Vector3(Camera.main.ScreenToWorldPoint(Input.mousePosition).x, Camera.main.ScreenToWorldPoint(Input.mousePosition).y, 0);
             spriteRenderer.gameObject.transform.position = mousePosition;
-            if(currentTower!=null) textMeshPro.text = currentTowerCost + "$";
+            if (currentTower != null) textMeshPro.text = currentTowerCost + "$";
 
             // Change the color of the tower being placed to indicate whether it can be placed or not.
             if (!CheckPlacementValidity())
@@ -107,8 +109,8 @@ public class TowerBuilding : MonoBehaviour
             }
 
             // Prevents placing a tower when clicking on UI elements, when you are not allowed to place a tower, or when no tower is selected.
-            if (Input.GetMouseButtonDown(0) && CheckPlacementValidity() && currentTower!=null) PlaceTower();
-            else if (Input.GetMouseButtonDown(0))Debug.Log("Cannot place tower here.");
+            if (Input.GetMouseButtonDown(0) && CheckPlacementValidity() && currentTower != null) PlaceTower();
+            else if (Input.GetMouseButtonDown(0)) Debug.Log("Cannot place tower here.");
 
             // Wait for the next frame before continuing the loop.
             yield return null;
@@ -120,16 +122,15 @@ public class TowerBuilding : MonoBehaviour
     /// </summary>
     private void PlaceTower()
     {
-        if(GameManager.Instance.IsGamePaused) return;
+        if (GameManager.Instance.IsGamePaused) return;
 
         Debug.Log("Placing tower: " + currentTower.name);
 
-        GameManager.Instance.ChangeValue("Money", -currentTower.GetComponent<Tower>().MyTowerData[(int)TowerRank.Base].TowerCost);
+        GameManager.Instance.ChangeValue("Money", -currentTowerCost);  
 
-        GameObject newTower = Instantiate(currentTower, mousePosition, Quaternion.identity);
+        Instantiate(currentTower, mousePosition, Quaternion.identity);
 
         ToggleDisplay();
-
     }
 
     private bool CheckPlacementValidity()

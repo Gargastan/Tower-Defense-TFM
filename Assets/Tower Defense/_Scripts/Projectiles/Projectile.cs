@@ -13,11 +13,13 @@ public abstract class Projectile : MonoBehaviour
         StartCoroutine(SelfDestruct());
         SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
         spriteRenderer.sprite = MyProjectileData.ProjectileSprite;
+        gameObject.transform.localScale = new Vector3(MyProjectileData.ProjectileSize, MyProjectileData.ProjectileSize, 1f);
+        
     }
 
     private IEnumerator SelfDestruct()
     {
-        yield return new WaitForSeconds(5f);
+        yield return new WaitForSeconds(MyProjectileData.ProjectileLifetime);
         Destroy(gameObject);
     }
 

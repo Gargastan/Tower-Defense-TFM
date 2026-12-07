@@ -3,9 +3,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-[RequireComponent(typeof(SpriteRenderer),typeof(CircleCollider2D),typeof(ParticleSystem))]
+[RequireComponent(typeof(SpriteRenderer), typeof(CircleCollider2D), typeof(ParticleSystem))]
 public abstract class Tower : MonoBehaviour
-{  
+{
     [SerializeField] private List<TowerData> _towerData;
     public List<TowerData> MyTowerData => _towerData;
 
@@ -20,41 +20,53 @@ public abstract class Tower : MonoBehaviour
 
     protected Enemy _towerTarget;
 
-    protected CircleCollider2D _circleCollider;
+    protected CircleCollider2D towerAttackRange;
 
-    private bool _canAttack = true;
+    private bool _canAttack = false;
 
 
     private void OnEnable()
     {
-        _circleCollider = GetComponent<CircleCollider2D>();
+        towerAttackRange = GetComponent<CircleCollider2D>();
         ChangeTowerRank(TowerRank.Base);
+
     }
 
     private void Attack()
     {
         _canAttack = false;
+
+        _enemiesInRange.RemoveAll(enemy => enemy == null);
+
+        if (_targetingPriority != TargetingPriority.Passive && _enemiesInRange.Count == 0) return;
+
         PickTarget();
         AttackPattern(_towerTarget);
         AudioManager.Instance.PlayEffect(_currentData.TowerAttackSFX, 1, 0.9f, 1.1f);
-        StartCoroutine(TowerAttackCooldown());
     }
 
     private void OnTriggerEnter2D(Collider2D collider)
     {
-        _enemiesInRange.Add(collider.GetComponentInParent<Enemy>());
+       
+        Enemy enemy = collider.GetComponentInParent<Enemy>();
+        if (enemy != null) _enemiesInRange.Add(enemy);
     }
 
     private void OnTriggerExit2D(Collider2D collision)
     {
-        _enemiesInRange.Remove(collision.GetComponentInParent<Enemy>());
+        Enemy enemy = collision.GetComponentInParent<Enemy>();
+        if (enemy != null) _enemiesInRange.Remove(enemy);
     }
 
     private void OnTriggerStay2D(Collider2D collision)
     {
-        if (!_canAttack) return;
+        if (!_canAttack)
+        {
+            _canAttack = true;
+            StartCoroutine(TowerAttackCooldown());
+            return;
+        }
 
-        Attack();
     }
 
     private void PickTarget()
@@ -68,11 +80,11 @@ public abstract class Tower : MonoBehaviour
                 _towerTarget = _enemiesInRange[0];
                 break;
             case TargetingPriority.Last:
-                _towerTarget = _enemiesInRange[_enemiesInRange.Count-1];
+                _towerTarget = _enemiesInRange[_enemiesInRange.Count - 1];
                 break;
             case TargetingPriority.Strongest:
                 throw new NotImplementedException("Strongest targeting priority is not implemented yet.");
-                //break;
+            //break;
             case TargetingPriority.Weakest:
                 throw new NotImplementedException("Weakest targeting priority is not implemented yet.");
                 //break;
@@ -82,14 +94,14 @@ public abstract class Tower : MonoBehaviour
     private IEnumerator TowerAttackCooldown()
     {
         yield return new WaitForSeconds(_currentData.TowerFireRate);
-        _canAttack = true;
+        Attack();
     }
 
     public void ChangeTowerRank(TowerRank rank)
     {
         _myTowerRank = rank;
         _currentData = MyTowerData[(int)_myTowerRank];
-        _circleCollider.radius = _currentData.TowerRange;
+        towerAttackRange.radius = _currentData.TowerRange;
 
     }
 

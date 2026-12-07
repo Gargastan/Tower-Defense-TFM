@@ -30,4 +30,7 @@ public class ProjectileData : ScriptableObject
 
     [SerializeField] private int pierceCount;
     public int ProjectilePierceCount => pierceCount;
+
+    [SerializeField] private float lifetime;
+    public float ProjectileLifetime => lifetime;
 }
