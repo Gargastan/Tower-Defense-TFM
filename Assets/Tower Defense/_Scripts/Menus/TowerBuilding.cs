@@ -156,7 +156,7 @@ public class TowerBuilding : MonoBehaviour
         bool tooExpensive = currentTowerCost > GameManager.Instance.playerMoney;
 
         if (tooExpensive) textMeshPro.color = Color.red;
-        else textMeshPro.color = Color.yellow;
+        else textMeshPro.color = Color.greenYellow;
 
         return !overUI && !tooExpensive && !IsTooCloseToTowers(mousePosition) && !IsOnTopOfPath(mousePosition);
     }
