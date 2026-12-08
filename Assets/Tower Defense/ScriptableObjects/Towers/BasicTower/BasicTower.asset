@@ -10,14 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5b9b40eb70bc9ba4a9eb117510a27334, type: 3}
-  m_Name: MilitaryTower_Machinegun_LVL4
+  m_Name: BasicTower
   m_EditorClassIdentifier: Assembly-CSharp::TowerData
-  towerName: 
-  towerSprite: {fileID: 0}
+  towerName: Tower
+  towerSprite: {fileID: 1996375370, guid: 159b1ebbea18a2049b052c4165075453, type: 3}
   towerPlaceSFX: {fileID: 0}
-  towerAttackSFX: {fileID: 0}
-  damage: 0
-  range: 0
-  fireRate: 0
-  projectile: {fileID: 0}
-  cost: 0
+  towerAttackSFX: {fileID: 8300000, guid: 6e01592654c58864582efd608a48a16f, type: 3}
+  damage: 1
+  range: 3
+  fireRate: 2
+  projectile: {fileID: 7363498873260652093, guid: 0b50a91ca41c4a349af4b6040a724348, type: 3}
+  extraAttribute1: 0
+  extraAttribute2: 0
+  extraAttribute3: 0
+  cost: 150

@@ -151,8 +151,8 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 136257756578756253}
   m_Father: {fileID: 0}
@@ -206,7 +206,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: ca67146ce1798f24391d3df5f593ee83, type: 3}
+  m_Sprite: {fileID: 1996375370, guid: 159b1ebbea18a2049b052c4165075453, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -251,7 +251,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Radius: 3
+  m_Radius: 2
 --- !u!198 &2204014007295097916
 ParticleSystem:
   m_ObjectHideFlags: 0
@@ -5067,8 +5067,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4662754685c2be74c83f332730d2c645, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArcherTowerBehaviour
-  _towerData:
-  - {fileID: 11400000, guid: d7296c2b25997064993233a98b8c91b4, type: 2}
+  _towerData: {fileID: 11400000, guid: d7296c2b25997064993233a98b8c91b4, type: 2}
+  _upgrades:
+  - {fileID: 4339973631133627171, guid: 31a9f23f898add94185b914cdf58836d, type: 3}
   _targetingPriority: 0
 --- !u!1 &7139391376109018150
 GameObject:

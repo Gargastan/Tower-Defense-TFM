@@ -7,16 +7,21 @@ using UnityEngine.UI;
 [RequireComponent(typeof(SpriteRenderer), typeof(CircleCollider2D), typeof(ParticleSystem))]
 public abstract class Tower : MonoBehaviour
 {
-    [SerializeField] private List<TowerData> _towerData;
-    public List<TowerData> MyTowerData => _towerData;
+    [Tooltip("This tower's own stats: name, sprite, damage, range, fire rate, cost...")]
+    [SerializeField] private TowerData _towerData;
+    public TowerData MyTowerData => _towerData;
 
-    public TowerData _currentData { get; private set; }
+    [Tooltip("Prefabs this tower can be upgraded into (upgrade A, upgrade B). Leave empty if it can't be upgraded.")]
+    [SerializeField] private List<Tower> _upgrades;
+    public List<Tower> MyUpgrades => _upgrades;
+
+    public TowerData _currentData => _towerData;
 
     [SerializeField] protected TargetingPriority _targetingPriority;
     public TargetingPriority MyTargetingPriority => _targetingPriority;
 
-    private TowerRank _myTowerRank;
-    public TowerRank MyTowerRank => _myTowerRank;
+    // Money spent on this tower so far (build cost + every upgrade). Used for the sell refund.
+    public int TotalSpent { get; private set; }
 
     protected List<Enemy> _enemiesInRange = new List<Enemy>();
 
@@ -36,20 +41,25 @@ public abstract class Tower : MonoBehaviour
     {
         upgradeButton = GetComponentInChildren<Button>(true);
         _isPassiveTower = _targetingPriority == TargetingPriority.Passive;
-    }
 
-    private void OnEnable()
-    {
         towerAttackRange = GetComponent<CircleCollider2D>();
-        ChangeTowerRank(TowerRank.Base);
+
+        if (_towerData == null)
+        {
+            Debug.LogError($"{name} has no TowerData assigned.", this);
+            return;
+        }
+
+        towerAttackRange.radius = _towerData.TowerRange;
+
+        if (_towerData.TowerSprite != null) GetComponent<SpriteRenderer>().sprite = _towerData.TowerSprite;
+
+        TotalSpent = _towerData.TowerCost;
     }
 
     private void Start()
     {
         if (upgradeButton != null) upgradeButton.onClick.AddListener(OpenUpgradeMenu);
-
-        Canvas canvas = GetComponentInChildren<Canvas>(true);
-        //if (canvas != null && canvas.worldCamera == null) canvas.worldCamera = Camera.main;
 
         if (TowerMenu.Instance != null) TowerMenu.Instance.RegisterTower(this);
     }
@@ -60,17 +70,26 @@ public abstract class Tower : MonoBehaviour
         if (TowerMenu.Instance != null) TowerMenu.Instance.UnregisterTower(this);
     }
 
+    /// <summary>
+    /// Sets how much money has been spent on this tower in total (used for the sell refund).
+    /// </summary>
+    public void SetTotalSpent(int amount)
+    {
+        TotalSpent = amount;
+    }
+
     private void Attack()
     {
         _canAttack = false;
 
+        // Clean out enemies that died during the cooldown (destroyed objects count as null).
         _enemiesInRange.RemoveAll(enemy => enemy == null);
 
         if (_targetingPriority != TargetingPriority.Passive && _enemiesInRange.Count == 0) return;
 
         PickTarget();
         AttackPattern(_towerTarget);
-        AudioManager.Instance.PlayEffect(_currentData.TowerAttackSFX, 1, 0.9f, 1.1f);
+
     }
 
     private void OnTriggerEnter2D(Collider2D collider)
@@ -146,13 +165,6 @@ public abstract class Tower : MonoBehaviour
         Attack();
     }
 
-    public void ChangeTowerRank(TowerRank rank)
-    {
-        _myTowerRank = rank;
-        _currentData = MyTowerData[(int)_myTowerRank];
-        towerAttackRange.radius = _currentData.TowerRange;
-    }
-
     /// <summary>
     /// Changes how the tower picks its target. Refuses modes that would break the tower.
     /// </summary>
@@ -191,13 +203,4 @@ public enum TargetingPriority
     Strongest,
     Weakest,
     Passive
-}
-
-public enum TowerRank
-{
-    Base = 0,
-    First = 1,
-    Second = 2,
-    Third = 3,
-    Fourth = 4
 }

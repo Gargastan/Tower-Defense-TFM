@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Building_Base
   m_EditorClassIdentifier: Assembly-CSharp::TowerData
   towerName: Building
-  towerSprite: {fileID: 21300000, guid: 96cae8544619e1c4fbcdd259e4cc0685, type: 3}
+  towerSprite: {fileID: -6164834272971422932, guid: 159b1ebbea18a2049b052c4165075453, type: 3}
   towerPlaceSFX: {fileID: 8300000, guid: 7ee12bf3bb85db54b8198927a6b59166, type: 3}
   towerAttackSFX: {fileID: 8300000, guid: 7bea1cc65f62d174d97510670843bf16, type: 3}
   damage: 0

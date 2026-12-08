@@ -67,10 +67,10 @@ public class TowerBuilding : MonoBehaviour
         }
         currentTower = towerPrefabs[index - 1];
 
-        currentTowerCost = currentTower.GetComponent<Tower>().MyTowerData[(int)TowerRank.Base].TowerCost;
+        TowerData data = currentTower.GetComponent<Tower>().MyTowerData;
+        currentTowerCost = data.TowerCost;
 
-        CircleCollider2D range = currentTower.GetComponent<CircleCollider2D>();
-        float diameter = range.radius * 2f * currentTower.transform.localScale.x;
+        float diameter = data.TowerRange * 2f * currentTower.transform.localScale.x;
         float parentScale = spriteRenderer.transform.lossyScale.x;
         rangeDisplay.transform.localScale = Vector3.one * (diameter / parentScale);
         rangeDisplay.gameObject.SetActive(true);
@@ -82,16 +82,20 @@ public class TowerBuilding : MonoBehaviour
     /// <returns></returns>
     private IEnumerator DisplayTower()
     {
-       
+
         while (true)
         {
-   
+
             if (currentTower == null)
             {
                 textMeshPro.text = "";
-                rangeDisplay.gameObject.SetActive(false);           
+                rangeDisplay.gameObject.SetActive(false);
             }
-            else spriteRenderer.sprite = currentTower.GetComponent<SpriteRenderer>().sprite;
+            else
+            {
+                Sprite dataSprite = currentTower.GetComponent<Tower>().MyTowerData.TowerSprite;
+                spriteRenderer.sprite = dataSprite != null ? dataSprite : currentTower.GetComponent<SpriteRenderer>().sprite;
+            }
 
             // Update the position of the tower being placed to follow the mouse cursor.
             mousePosition = new Vector3(Camera.main.ScreenToWorldPoint(Input.mousePosition).x, Camera.main.ScreenToWorldPoint(Input.mousePosition).y, 0);
@@ -108,11 +112,9 @@ public class TowerBuilding : MonoBehaviour
                 spriteRenderer.color = new Color(0, 1, 0, 0.5f);
             }
 
-            // Prevents placing a tower when clicking on UI elements, when you are not allowed to place a tower, or when no tower is selected.
             if (Input.GetMouseButtonDown(0) && CheckPlacementValidity() && currentTower != null) PlaceTower();
             else if (Input.GetMouseButtonDown(0)) Debug.Log("Cannot place tower here.");
 
-            // Wait for the next frame before continuing the loop.
             yield return null;
         }
     }
@@ -126,9 +128,13 @@ public class TowerBuilding : MonoBehaviour
 
         Debug.Log("Placing tower: " + currentTower.name);
 
-        GameManager.Instance.ChangeValue("Money", -currentTowerCost);  
+        GameManager.Instance.ChangeValue("Money", -currentTowerCost);
 
         GameObject newTower = Instantiate(currentTower, mousePosition, Quaternion.identity);
+
+        Tower placedTower = newTower.GetComponent<Tower>();
+        placedTower.SetTotalSpent(currentTowerCost);
+        AudioManager.Instance.PlayEffect(placedTower.MyTowerData.TowerPlaceSFX);
 
         ToggleDisplay();
     }

@@ -11,6 +11,7 @@ public class TowerMenu : StaticInstance<TowerMenu>
     [Tooltip("Icon on a tower's button while its menu is open.")]
     [SerializeField] private Sprite exitUpgradeSprite;
 
+    // Every tower currently in the level. Towers add and remove themselves.
     private readonly List<Tower> towers = new List<Tower>();
 
     private Tower loadedTower;
@@ -19,8 +20,10 @@ public class TowerMenu : StaticInstance<TowerMenu>
     [SerializeField] private TMP_Dropdown targetingDropdown;
 
     [SerializeField] private AudioClip sellTowerSFX, upgradeTowerSFX, openMenuSFX;
+
     private void OnEnable()
     {
+        // The panel is the first child. This object must stay active so Instance gets set.
         menu = transform.GetChild(0).gameObject;
 
         targetingDropdown.ClearOptions();
@@ -44,9 +47,9 @@ public class TowerMenu : StaticInstance<TowerMenu>
     /// </summary>
     public void OpenTower(Tower currentTower)
     {
-        AudioManager.Instance.PlayEffect(openMenuSFX, 1, 0.9f, 1.1f);
-
         if (currentTower == null) return;
+
+        AudioManager.Instance.PlayEffect(openMenuSFX, 1, 0.9f, 1.1f);
 
         bool isOpen = menu.activeSelf && loadedTower != null;
 
@@ -64,31 +67,31 @@ public class TowerMenu : StaticInstance<TowerMenu>
             if (tower != null) tower.SetUpgradeButtonVisible(tower == loadedTower);
         loadedTower.SetUpgradeButtonSprite(exitUpgradeSprite);
 
-        towerNameText.text = loadedTower._currentData.TowerName;
+        // Fill in the menu.
+        towerNameText.text = loadedTower.MyTowerData.TowerName;
         GameObject boxA = upgradeAText.transform.parent.gameObject;
         GameObject boxB = upgradeBText.transform.parent.gameObject;
 
-        bool isBase = loadedTower.MyTowerRank == TowerRank.Base;
-        bool hasUpgradeA = isBase && loadedTower.MyTowerData.Count > 1;
-        bool hasUpgradeB = isBase && loadedTower.MyTowerData.Count > 2;
+        Tower upgradeA = GetUpgrade(loadedTower, 0);
+        Tower upgradeB = GetUpgrade(loadedTower, 1);
 
-        boxA.SetActive(hasUpgradeA);
-        if (hasUpgradeA)
+        boxA.SetActive(upgradeA != null);
+        if (upgradeA != null)
         {
-            upgradeAText.text = loadedTower.MyTowerData[1].TowerName;
-            upgradeACostText.text = loadedTower.MyTowerData[1].TowerCost.ToString();
+            upgradeAText.text = upgradeA.MyTowerData.TowerName;
+            upgradeACostText.text = upgradeA.MyTowerData.TowerCost.ToString();
         }
 
-        boxB.SetActive(hasUpgradeB);
-        if (hasUpgradeB)
+        boxB.SetActive(upgradeB != null);
+        if (upgradeB != null)
         {
-            upgradeBText.text = loadedTower.MyTowerData[2].TowerName;
-            upgradeBCostText.text = loadedTower.MyTowerData[2].TowerCost.ToString();
+            upgradeBText.text = upgradeB.MyTowerData.TowerName;
+            upgradeBCostText.text = upgradeB.MyTowerData.TowerCost.ToString();
         }
+
         targetingDropdown.SetValueWithoutNotify((int)loadedTower.MyTargetingPriority);
 
         menu.SetActive(true);
-
     }
 
     /// <summary>
@@ -107,31 +110,41 @@ public class TowerMenu : StaticInstance<TowerMenu>
 
     /// <summary>
     /// Called by the upgrade buttons: 1 for upgrade A, 2 for upgrade B.
+    /// Replaces the tower with the chosen upgrade prefab, which brings its own behaviour script and data.
     /// </summary>
-    public void UpgradeTower(int rank)
+    public void UpgradeTower(int upgradeNumber)
     {
         if (loadedTower == null) return;
-        if (rank < 0 || rank >= loadedTower.MyTowerData.Count) return;
 
-        TowerData upgradeData = loadedTower.MyTowerData[rank];
-        if (GameManager.Instance.playerMoney < upgradeData.TowerCost) return;
+        Tower upgradePrefab = GetUpgrade(loadedTower, upgradeNumber - 1);
+        if (upgradePrefab == null) return;
 
-        GameManager.Instance.ChangeValue("Money", -upgradeData.TowerCost);
-        loadedTower.ChangeTowerRank((TowerRank)rank);
+        int cost = upgradePrefab.MyTowerData.TowerCost;
+        if (GameManager.Instance.playerMoney < cost) return;
+
+        GameManager.Instance.ChangeValue("Money", -cost);
+
+        Tower oldTower = loadedTower;
+        CloseTower();
+
+        Tower newTower = Instantiate(upgradePrefab, oldTower.transform.position, oldTower.transform.rotation, oldTower.transform.parent);
+
+        newTower.SetTotalSpent(oldTower.TotalSpent + cost);
+        newTower.ChangeTowerTargeting(oldTower.MyTargetingPriority); // Ignored if the new tower can't use it.
 
         AudioManager.Instance.PlayEffect(upgradeTowerSFX);
 
-        CloseTower();
+        Destroy(oldTower.gameObject);
     }
 
+    /// <summary>
+    /// Sells the tower for half of everything spent on it (build cost + upgrades).
+    /// </summary>
     public void SellTower()
     {
         if (loadedTower == null) return;
 
-        int spent = loadedTower.MyTowerData[0].TowerCost;
-        if (loadedTower.MyTowerRank != TowerRank.Base) spent += loadedTower._currentData.TowerCost;
-
-        GameManager.Instance.ChangeValue("Money", spent / 2);
+        GameManager.Instance.ChangeValue("Money", loadedTower.TotalSpent / 2);
 
         AudioManager.Instance.PlayEffect(sellTowerSFX);
 
@@ -141,7 +154,7 @@ public class TowerMenu : StaticInstance<TowerMenu>
     }
 
     /// <summary>
-    /// Called by the targeting buttons: 0 First, 1 Last, 2 Strongest, 3 Weakest, 4 Passive.
+    /// Called by the targeting dropdown: 0 First, 1 Last, 2 Strongest, 3 Weakest, 4 Passive.
     /// </summary>
     public void ChangeTargeting(int priorityIndex)
     {
@@ -153,5 +166,14 @@ public class TowerMenu : StaticInstance<TowerMenu>
             Debug.Log($"{loadedTower.name} can't use {(TargetingPriority)priorityIndex} targeting.");
             targetingDropdown.SetValueWithoutNotify((int)loadedTower.MyTargetingPriority);
         }
+    }
+
+    /// <summary>
+    /// Returns the tower's upgrade prefab at the given index, or null if there isn't one.
+    /// </summary>
+    private Tower GetUpgrade(Tower tower, int index)
+    {
+        if (tower.MyUpgrades == null || index < 0 || index >= tower.MyUpgrades.Count) return null;
+        return tower.MyUpgrades[index];
     }
 }
