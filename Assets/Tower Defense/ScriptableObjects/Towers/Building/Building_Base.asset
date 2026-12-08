@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b9b40eb70bc9ba4a9eb117510a27334, type: 3}
   m_Name: Building_Base
   m_EditorClassIdentifier: Assembly-CSharp::TowerData
-  towerName: Church
+  towerName: Building
   towerSprite: {fileID: 21300000, guid: 96cae8544619e1c4fbcdd259e4cc0685, type: 3}
   towerPlaceSFX: {fileID: 8300000, guid: 7ee12bf3bb85db54b8198927a6b59166, type: 3}
   towerAttackSFX: {fileID: 8300000, guid: 7bea1cc65f62d174d97510670843bf16, type: 3}

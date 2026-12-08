@@ -128,7 +128,7 @@ public class TowerBuilding : MonoBehaviour
 
         GameManager.Instance.ChangeValue("Money", -currentTowerCost);  
 
-        Instantiate(currentTower, mousePosition, Quaternion.identity);
+        GameObject newTower = Instantiate(currentTower, mousePosition, Quaternion.identity);
 
         ToggleDisplay();
     }

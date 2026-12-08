@@ -12,12 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b9b40eb70bc9ba4a9eb117510a27334, type: 3}
   m_Name: Building_Church
   m_EditorClassIdentifier: Assembly-CSharp::TowerData
-  towerName: 
-  towerSprite: {fileID: 0}
-  towerPlaceSFX: {fileID: 0}
-  towerAttackSFX: {fileID: 0}
+  towerName: Church
+  towerSprite: {fileID: 21300000, guid: 96cae8544619e1c4fbcdd259e4cc0685, type: 3}
+  towerPlaceSFX: {fileID: 8300000, guid: 9c4f1c20545b04945891af3e65d45c5a, type: 3}
+  towerAttackSFX: {fileID: 8300000, guid: 149beea4dffabac48a734cc3d7b6a34c, type: 3}
   damage: 0
-  range: 0
-  fireRate: 0
+  range: 2.5
+  fireRate: 0.2
   projectile: {fileID: 0}
-  cost: 0
+  extraAttribute1: 1
+  extraAttribute2: 0
+  extraAttribute3: 0
+  cost: 100

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "TowerData", menuName = "TowerDefense/TowerData", order = 1)]
@@ -47,5 +48,9 @@ public class TowerData : ScriptableObject
     [SerializeField] private int cost;
     public int TowerCost => cost;
 
+    public static implicit operator string(TowerData v)
+    {
+        throw new NotImplementedException();
+    }
 }
 

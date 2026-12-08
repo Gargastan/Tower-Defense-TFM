@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(SpriteRenderer), typeof(CircleCollider2D), typeof(ParticleSystem))]
 public abstract class Tower : MonoBehaviour
@@ -12,6 +13,7 @@ public abstract class Tower : MonoBehaviour
     public TowerData _currentData { get; private set; }
 
     [SerializeField] protected TargetingPriority _targetingPriority;
+    public TargetingPriority MyTargetingPriority => _targetingPriority;
 
     private TowerRank _myTowerRank;
     public TowerRank MyTowerRank => _myTowerRank;
@@ -24,11 +26,38 @@ public abstract class Tower : MonoBehaviour
 
     private bool _canAttack = false;
 
+    private bool _isPassiveTower;
+
+    private Button upgradeButton;
+    public Button UpgradeButton => upgradeButton;
+
+
+    private void Awake()
+    {
+        upgradeButton = GetComponentInChildren<Button>(true);
+        _isPassiveTower = _targetingPriority == TargetingPriority.Passive;
+    }
 
     private void OnEnable()
     {
         towerAttackRange = GetComponent<CircleCollider2D>();
         ChangeTowerRank(TowerRank.Base);
+    }
+
+    private void Start()
+    {
+        if (upgradeButton != null) upgradeButton.onClick.AddListener(OpenUpgradeMenu);
+
+        Canvas canvas = GetComponentInChildren<Canvas>(true);
+        //if (canvas != null && canvas.worldCamera == null) canvas.worldCamera = Camera.main;
+
+        if (TowerMenu.Instance != null) TowerMenu.Instance.RegisterTower(this);
+    }
+
+    private void OnDestroy()
+    {
+        if (upgradeButton != null) upgradeButton.onClick.RemoveListener(OpenUpgradeMenu);
+        if (TowerMenu.Instance != null) TowerMenu.Instance.UnregisterTower(this);
     }
 
     private void Attack()
@@ -46,7 +75,6 @@ public abstract class Tower : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D collider)
     {
-       
         Enemy enemy = collider.GetComponentInParent<Enemy>();
         if (enemy != null) _enemiesInRange.Add(enemy);
     }
@@ -63,9 +91,31 @@ public abstract class Tower : MonoBehaviour
         {
             _canAttack = true;
             StartCoroutine(TowerAttackCooldown());
-            return;
         }
+    }
 
+    /// <summary>
+    /// Called by the tower's world-space button. Opens this tower's menu, or closes it if it's already open.
+    /// </summary>
+    public void OpenUpgradeMenu()
+    {
+        TowerMenu.Instance.OpenTower(this);
+    }
+
+    /// <summary>
+    /// Swaps the upgrade button's icon (open / close).
+    /// </summary>
+    public void SetUpgradeButtonSprite(Sprite sprite)
+    {
+        if (upgradeButton != null && sprite != null) upgradeButton.image.sprite = sprite;
+    }
+
+    /// <summary>
+    /// Shows or hides the tower's upgrade button.
+    /// </summary>
+    public void SetUpgradeButtonVisible(bool visible)
+    {
+        if (upgradeButton != null) upgradeButton.gameObject.SetActive(visible);
     }
 
     private void PickTarget()
@@ -92,7 +142,7 @@ public abstract class Tower : MonoBehaviour
 
     private IEnumerator TowerAttackCooldown()
     {
-        yield return new WaitForSeconds(1/ _currentData.TowerFireRate);
+        yield return new WaitForSeconds(1f / _currentData.TowerFireRate);
         Attack();
     }
 
@@ -101,7 +151,20 @@ public abstract class Tower : MonoBehaviour
         _myTowerRank = rank;
         _currentData = MyTowerData[(int)_myTowerRank];
         towerAttackRange.radius = _currentData.TowerRange;
+    }
 
+    /// <summary>
+    /// Changes how the tower picks its target. Refuses modes that would break the tower.
+    /// </summary>
+    /// <returns>True if the targeting was changed.</returns>
+    public bool ChangeTowerTargeting(TargetingPriority target)
+    {
+        if (target == TargetingPriority.Strongest || target == TargetingPriority.Weakest) return false;
+
+        if (_isPassiveTower != (target == TargetingPriority.Passive)) return false;
+
+        _targetingPriority = target;
+        return true;
     }
 
     /// <summary>
