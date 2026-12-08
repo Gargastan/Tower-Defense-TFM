@@ -90,6 +90,8 @@ public abstract class Tower : MonoBehaviour
         PickTarget();
         AttackPattern(_towerTarget);
 
+        AudioManager.Instance.PlayEffect(_currentData.TowerAttackSFX, 1, 0.9f, 1.1f);
+
     }
 
     private void OnTriggerEnter2D(Collider2D collider)

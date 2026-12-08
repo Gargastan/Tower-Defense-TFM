@@ -13,6 +13,7 @@ public class TowerMenu : StaticInstance<TowerMenu>
 
     // Every tower currently in the level. Towers add and remove themselves.
     private readonly List<Tower> towers = new List<Tower>();
+    public IReadOnlyList<Tower> Towers => towers;
 
     private Tower loadedTower;
     private GameObject menu;

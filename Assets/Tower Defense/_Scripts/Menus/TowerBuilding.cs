@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Tilemaps;
 
 public class TowerBuilding : MonoBehaviour
 {
@@ -18,6 +19,16 @@ public class TowerBuilding : MonoBehaviour
     private TextMeshPro textMeshPro;
 
     private bool isDisplaying;
+
+    [Header("Placement Rules")]
+    [Tooltip("The logic tilemap you paint the level on (Tilemap_Background).")]
+    [SerializeField] private Tilemap pathTilemap;
+    [Tooltip("The tile used for the path (the dirt tile). Towers can't be placed on it.")]
+    [SerializeField] private TileBase pathTile;
+    [Tooltip("Width and height (in world units) of the area a tower occupies on the ground.")]
+    [SerializeField] private float towerFootprint = 1f;
+    [Tooltip("Minimum distance between the centres of two towers.")]
+    [SerializeField] private float minTowerDistance = 1.5f;
 
     private void Start()
     {
@@ -141,13 +152,48 @@ public class TowerBuilding : MonoBehaviour
 
     private bool CheckPlacementValidity()
     {
-        BoxCollider2D buildSize = spriteRenderer.gameObject.GetComponentInChildren<BoxCollider2D>();
-
         bool overUI = EventSystem.current.IsPointerOverGameObject();
         bool tooExpensive = currentTowerCost > GameManager.Instance.playerMoney;
 
         if (tooExpensive) textMeshPro.color = Color.red;
         else textMeshPro.color = Color.yellow;
-        return !overUI && !tooExpensive;
+
+        return !overUI && !tooExpensive && !IsTooCloseToTowers(mousePosition) && !IsOnTopOfPath(mousePosition);
+    }
+
+    /// <summary>
+    /// Checks if the mouse (where the new tower will spawn) is too close to the dirt tiles or outside the map.
+    /// </summary>
+    /// <param name="center"> The position to compare to the tower's center. </param>
+    /// <returns></returns>
+    private bool IsOnTopOfPath(Vector3 center)
+    {
+        float half = towerFootprint / 2f - 0.01f;
+        Vector3Int minCell = pathTilemap.WorldToCell(center - new Vector3(half, half, 0));
+        Vector3Int maxCell = pathTilemap.WorldToCell(center + new Vector3(half, half, 0));
+
+        for (int x = minCell.x; x <= maxCell.x; x++)
+        {
+            for (int y = minCell.y; y <= maxCell.y; y++)
+            {
+                TileBase tile = pathTilemap.GetTile(new Vector3Int(x, y, 0));
+                if ( tile == pathTile) return true;
+            }
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// Checks if the mouse (where the new tower will spawn) is too close to placed towers.
+    /// </summary>
+    /// <param name="center"> The position to compare to the tower's center. </param>
+    /// <returns></returns>
+    private bool IsTooCloseToTowers(Vector3 center)
+    {
+        foreach(Tower tower in TowerMenu.Instance.Towers)
+        {
+            if (Vector2.Distance(tower.transform.position, center) < minTowerDistance) return true;
+        }
+        return false ;
     }
 }

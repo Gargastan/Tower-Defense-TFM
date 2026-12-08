@@ -3705,6 +3705,10 @@ MonoBehaviour:
   - {fileID: 6945516258932779638, guid: 292b545594eba254fbeb59279e717a17, type: 3}
   spriteRenderer: {fileID: 106414224}
   rangeDisplay: {fileID: 554531030}
+  pathTilemap: {fileID: 1115358660}
+  pathTile: {fileID: 11400000, guid: 253c537e0a0941249864aed5af2f1a74, type: 2}
+  towerFootprint: 1
+  minTowerDistance: 1.5
 --- !u!1 &1323168009
 GameObject:
   m_ObjectHideFlags: 0

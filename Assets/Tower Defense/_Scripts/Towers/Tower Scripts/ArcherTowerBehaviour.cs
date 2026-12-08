@@ -8,7 +8,6 @@ public class ArcherTowerBehaviour : Tower
         arrow.transform.up = target.transform.position - transform.position;
         arrow.TowerDamage = _currentData.TowerDamage;
 
-        AudioManager.Instance.PlayEffect(_currentData.TowerAttackSFX, 1, 0.9f, 1.1f);
 
     }
 }
