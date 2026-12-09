@@ -29,9 +29,6 @@ public class TowerData : ScriptableObject
     [SerializeField] private float fireRate;
     public float TowerFireRate => fireRate;
 
-    [SerializeField] private Projectile projectile;
-    public Projectile TowerProjectile => projectile;
-
     [SerializeField] private float extraAttribute1;
     public float ExtraAttribute1 => extraAttribute1;
 
@@ -47,10 +44,5 @@ public class TowerData : ScriptableObject
 
     [SerializeField] private int cost;
     public int TowerCost => cost;
-
-    public static implicit operator string(TowerData v)
-    {
-        throw new NotImplementedException();
-    }
 }
 

@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4916996723251235991
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8599374073861571304}
+  - component: {fileID: 168691396210649543}
+  m_Layer: 0
+  m_Name: PoolManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8599374073861571304
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4916996723251235991}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &168691396210649543
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4916996723251235991}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf66c3c8c7bbe864ebc848ad07734b8b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PoolManager
+  arrowPrefab: {fileID: 7363498873260652093, guid: 0b50a91ca41c4a349af4b6040a724348, type: 3}
+  coinPrefab: {fileID: 88671162628674238, guid: 32420f39ff1b1084da7775f72c6d7cca, type: 3}
+  heartPrefab: {fileID: 5066791263743821538, guid: 002961387e8162d45b14fc782eb397ee, type: 3}
+  basicEnemyPrefab: {fileID: 6560680864970205271, guid: 32431803ffe90af41b11046dd1f81e97, type: 3}
+  scarabEnemyPrefab: {fileID: -5965567251517472437, guid: 7934eae9b19eb584a9451cab0d068116, type: 3}
+  ghostEnemyPrefab: {fileID: 2444901746033888498, guid: 173e05d3bc91bac4d9c0a0460a8cb63b, type: 3}

@@ -2,6 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Pool;
+
 
 public class EnemyManager : Singleton<EnemyManager>
 {
@@ -65,19 +67,24 @@ public class EnemyManager : Singleton<EnemyManager>
             int randomIndex = affordableUnits[Random.Range(0, affordableUnits.Count)];
             if (enemyCosts[randomIndex] <= currentBudget)
             {
-
-                Enemy enemy = Instantiate(enemyPrefabs[randomIndex], enemySpawn.position, enemySpawn.rotation);
+                ObjectPool<Enemy> pool = PoolManager.Instance.GetEnemyPool(enemyPrefabs[randomIndex]);
+                Enemy enemy = pool.Get();
+                enemy.GetPool(pool);
+                enemy.transform.position = enemySpawn.position;
+                enemy.transform.rotation = enemySpawn.rotation;
                 spawnedEnemies.Add(enemy);
                 enemy.Initialize(LevelPathing.Instance.GetPath(Random.Range(0, LevelPathing.Instance.PathCount)));
                 currentBudget -= enemyCosts[randomIndex];
                 Debug.Log($"Spawned {enemy.name} with cost {enemyCosts[randomIndex]}. Remaining budget: {currentBudget}");
             }
-            yield return new WaitForSeconds(Mathf.Max(0.1f, 2 - currentWave * 0.3f));
+            yield return new WaitForSeconds(Mathf.Max(0.1f, 2 - currentWave * 0.2f));
         }
         GameManager.Instance.ChangeValue("Level", 1);
      
         StartCoroutine(CheckForEnd());
     }
+
+   
 
     /// <summary>
     /// Checks if all enemies have been defeated and determines whether to end the level or start a new wave. 

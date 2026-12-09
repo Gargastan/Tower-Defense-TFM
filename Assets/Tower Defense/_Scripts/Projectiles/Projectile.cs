@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Pool;
 
 [RequireComponent(typeof(SpriteRenderer), typeof(Rigidbody2D), typeof(BoxCollider2D))]
 [RequireComponent(typeof(TrailRenderer), typeof(ParticleSystem))]
@@ -14,17 +15,19 @@ public abstract class Projectile : MonoBehaviour
 
     private void OnEnable()
     {
+        hasHit = false;
+
         StartCoroutine(SelfDestruct());
         SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
         spriteRenderer.sprite = MyProjectileData.ProjectileSprite;
         gameObject.transform.localScale = new Vector3(MyProjectileData.ProjectileSize, MyProjectileData.ProjectileSize, 1f);
-        
     }
 
-    private IEnumerator SelfDestruct()
+    protected void Cleanup(ObjectPool<Projectile> pool)
     {
-        yield return new WaitForSeconds(MyProjectileData.ProjectileLifetime);
-        Destroy(gameObject);
+        TrailRenderer trailRenderer = GetComponent<TrailRenderer>();
+        trailRenderer.Clear();
+        pool.Release(this);
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -42,5 +45,11 @@ public abstract class Projectile : MonoBehaviour
         transform.Translate(Vector2.up * Time.deltaTime * MyProjectileData.ProjectileSpeed);
     }
 
-    protected abstract void OnHit(Enemy enemy);
+    protected virtual void OnHit(Enemy enemy)
+    {
+
+    }
+
+    protected abstract IEnumerator SelfDestruct();
+
 }

@@ -13,9 +13,9 @@ public class GameManager : Singleton<GameManager>
 
     private int currentLevel = 1;
     public int playerHealth { get; private set; } = 10;
-    public int playerMoney { get; private set; } = 75;
+    public int playerMoney { get; private set; } = 50;
     public int playerLevel { get; private set; } = 1;
-    public int numberOfWaves { get; private set; } = 8;
+    public int numberOfWaves { get; private set; } = 10;
 
     private void OnDisable()
     {

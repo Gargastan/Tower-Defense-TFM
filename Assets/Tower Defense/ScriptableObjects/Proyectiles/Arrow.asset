@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c8c748d44353f8c4bb4c2a37557f8cfd, type: 3}
-  m_Name: BasicBullet
+  m_Name: Arrow
   m_EditorClassIdentifier: Assembly-CSharp::ProyectileData
   projectileName: Arrow
   projectileSprite: {fileID: -4346244404228752641, guid: f7734f14a1b9fe64d83fea35e5855921, type: 3}

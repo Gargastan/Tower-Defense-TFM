@@ -78,12 +78,19 @@ public abstract class Tower : MonoBehaviour
         TotalSpent = amount;
     }
 
+    private bool IsValidTarget(Enemy enemy)
+    {
+        if (enemy == null || !enemy.gameObject.activeInHierarchy) return false;
+
+        Collider2D enemyCollider = enemy.GetComponent<Collider2D>();
+        return enemyCollider != null && towerAttackRange.Distance(enemyCollider).isOverlapped;
+    }
+
     private void Attack()
     {
         _canAttack = false;
 
-        // Clean out enemies that died during the cooldown (destroyed objects count as null).
-        _enemiesInRange.RemoveAll(enemy => enemy == null);
+        _enemiesInRange.RemoveAll(enemy => !IsValidTarget(enemy));
 
         if (_targetingPriority != TargetingPriority.Passive && _enemiesInRange.Count == 0) return;
 
@@ -97,7 +104,7 @@ public abstract class Tower : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collider)
     {
         Enemy enemy = collider.GetComponentInParent<Enemy>();
-        if (enemy != null) _enemiesInRange.Add(enemy);
+        if (enemy != null && !_enemiesInRange.Contains(enemy)) _enemiesInRange.Add(enemy);
     }
 
     private void OnTriggerExit2D(Collider2D collision)

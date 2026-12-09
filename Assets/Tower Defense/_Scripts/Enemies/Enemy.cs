@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Pool;
 
 [RequireComponent(typeof(SpriteRenderer), typeof(Rigidbody2D), typeof(BoxCollider2D))]
 [RequireComponent(typeof(ParticleSystem))]
@@ -8,14 +9,14 @@ public abstract class Enemy : MonoBehaviour
     [SerializeField] private protected EnemyData _enemyData;
     public EnemyData MyEnemyData => _enemyData;
 
-    private EnemyType _enemyType;
-
     public float CurrentHealth { get; private set; }
 
     public float CurrentSpeed { get; protected set; }
 
     private protected Path currentPath;
     protected int currentWaypointIndex;
+
+    private ObjectPool<Enemy> myPool;
 
     private void OnDisable()
     {
@@ -32,8 +33,6 @@ public abstract class Enemy : MonoBehaviour
         CurrentSpeed = _enemyData.EnemySpeed;
 
         AudioManager.Instance.PlayEffect(MyEnemyData.EnemySpawnSFX, 1, 0.9f, 1.1f, false);
-
-
 
 
 
@@ -62,7 +61,7 @@ public abstract class Enemy : MonoBehaviour
         AudioManager.Instance.PlayEffect(MyEnemyData.EnemyDeathSFX, 1, 0.9f, 1.1f, false);
 
         OnDeath();
-        Destroy(gameObject);
+        myPool.Release(this);
     }
 
     private IEnumerator PathWalking()
@@ -91,8 +90,13 @@ public abstract class Enemy : MonoBehaviour
             if (spriteRenderer != null) EnemyManager.Instance.DamageVisual(spriteRenderer);
 
             GameManager.Instance.ChangeValue("Health", -_enemyData.EnemyDamage);
-            Destroy(gameObject);
+            if(CurrentHealth>0) myPool.Release(this);
         }
+    }
+
+    public void GetPool(ObjectPool<Enemy> pool)
+    {
+        myPool = pool;
     }
 
     //Enemy-Specific hooks.
@@ -106,12 +110,4 @@ public abstract class Enemy : MonoBehaviour
 
     protected abstract void OnDamage(float damage);
 
-}
-
-public enum EnemyType
-{
-    Basic,
-    Strong,
-    Enhanced,
-    Boss
 }

@@ -1,9 +1,11 @@
+using System.Collections;
 using UnityEngine;
 
 public class CoinBehaviour : Projectile 
 {
-    protected override void OnHit(Enemy enemy)
+    protected override IEnumerator SelfDestruct()
     {
-        
+        yield return new WaitForSeconds(MyProjectileData.ProjectileLifetime);
+        Cleanup(PoolManager.Instance.coinPool);
     }
 }
